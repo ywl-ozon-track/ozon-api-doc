@@ -1,39 +1,43 @@
+"""Validate both upstream snapshots before touching either local copy."""
 import json
 import urllib.request
-import os
+from datetime import date, datetime, timezone
+from pathlib import Path
 
-SPECS = [
-    {
-        "name": "ozon-seller-openapi.json",
-        "url": "https://raw.githubusercontent.com/MissiaL/ozon-api/main/references/ozon-seller-openapi.json"
-    },
-    {
-        "name": "ozon-performance-openapi.json",
-        "url": "https://raw.githubusercontent.com/MissiaL/ozon-api/main/references/ozon-performance-openapi.json"
-    }
-]
+ROOT = Path(__file__).resolve().parents[1]
+UPSTREAM = "https://raw.githubusercontent.com/MissiaL/ozon-api/main/references/"
+MAX_AGE_DAYS = 30
+
+
+def fetch(api):
+    name = f"ozon-{api}-openapi.json"
+    print(f"Fetching {name}...")
+    with urllib.request.urlopen(UPSTREAM + name, timeout=60) as response:
+        spec = json.load(response)
+    paths = spec.get("paths")
+    if not (str(spec.get("openapi", "")).startswith("3.") and
+            isinstance(paths, dict) and paths and
+            all(path.startswith("/") and isinstance(ops, dict) for path, ops in paths.items())):
+        raise ValueError(f"{name}: invalid or empty OpenAPI 3 document")
+    try:
+        checked = date.fromisoformat(spec["x-source"]["checked_at"][:10])
+    except (KeyError, TypeError, ValueError):
+        print(f"::warning::{name}: missing or invalid x-source.checked_at")
+    else:
+        age = (datetime.now(timezone.utc).date() - checked).days
+        print(f"{name}: {len(paths)} paths, upstream checked {checked}")
+        if age > MAX_AGE_DAYS or age < 0:
+            print(f"::warning::{name}: upstream check date {checked} ({age} days ago). Verify freshness.")
+    return name, json.dumps(spec, ensure_ascii=False, indent=2)
+
 
 def sync():
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    specs_dir = os.path.join(root, "specs")
-    public_dir = os.path.join(root, "docs", "public")
-    os.makedirs(specs_dir, exist_ok=True)
-    os.makedirs(public_dir, exist_ok=True)
+    snapshots = [fetch(api) for api in ("seller", "performance")]
+    for directory in (ROOT / "specs", ROOT / "docs" / "public"):
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, data in snapshots:
+            (directory / name).write_text(data, encoding="utf-8", newline="\n")
 
-    for item in SPECS:
-        print(f"Fetching {item['name']}...")
-        req = urllib.request.Request(item["url"], headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req) as resp:
-            data = resp.read()
-        parsed = json.loads(data.decode("utf-8"))
-        # 统一排序与格式化
-        formatted = json.dumps(parsed, ensure_ascii=False, indent=2)
-        
-        for d in [specs_dir, public_dir]:
-            target = os.path.join(d, item["name"])
-            with open(target, "w", encoding="utf-8") as f:
-                f.write(formatted)
-        print(f"Synced {item['name']} successfully.")
 
 if __name__ == "__main__":
     sync()

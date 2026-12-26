@@ -1,8 +1,8 @@
 ---
-title: "Ozon Performance API"
+title: "Performance API"
 ---
 
-# Ozon Performance API
+# Performance API
 
 Manage CPC ad campaigns, search promotions (CPO), bid recommendations, and traffic analytics on Ozon.
 

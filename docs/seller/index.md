@@ -1,8 +1,8 @@
 ---
-title: "Ozon 卖家核心 API (Seller API)"
+title: "卖家核心 API (Seller API)"
 ---
 
-# Ozon 卖家核心 API (Seller API)
+# 卖家核心 API (Seller API)
 
 全面涵盖 Ozon 跨境开店所必需的商品刊登、价格与库存同步、订单履约发货、类目属性与财务结算等 480+ 个端点。
 

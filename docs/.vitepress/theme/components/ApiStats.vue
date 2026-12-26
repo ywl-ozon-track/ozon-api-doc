@@ -1,7 +1,6 @@
 <template>
   <div class="api-stats-container">
     <div class="stat-card" v-for="item in stats" :key="item.label">
-      <div class="stat-icon">{{ item.icon }}</div>
       <div class="stat-info">
         <div class="stat-value">{{ item.value }}</div>
         <div class="stat-label">{{ item.label }}</div>
@@ -20,28 +19,22 @@ const props = withDefaults(defineProps<{
   lang: 'zh'
 })
 
+type Summary = { count: number, groups: number, checked: string }
+declare const __API_STATS__: { seller: Summary, performance: Summary }
+const { seller, performance } = __API_STATS__
+const labels = {
+  zh: ['卖家接口', '广告接口', '业务模块', '上游核对日期', '两份规范中较早的日期'],
+  en: ['Seller endpoints', 'Ad endpoints', 'API categories', 'Upstream check', 'Earlier of the two checks'],
+  ru: ['Методы продавца', 'Методы рекламы', 'Категории', 'Дата сверки', 'Более ранняя из двух дат']
+}
 const stats = computed(() => {
-  if (props.lang === 'ru') {
-    return [
-      { icon: '📦', value: '483', label: 'Методов Seller API', desc: 'Основной API продавца' },
-      { icon: '🚀', value: '48', label: 'Методов Performance', desc: 'Реклама и продвижение' },
-      { icon: '📂', value: '62', label: 'Бизнес-категории', desc: 'Структурированные модули' },
-      { icon: '⚡', value: '24/7', label: 'Ежедневная сверка', desc: 'Автоматический аудит' },
-    ]
-  }
-  if (props.lang === 'en') {
-    return [
-      { icon: '📦', value: '483', label: 'Seller API Endpoints', desc: 'Core Merchant API' },
-      { icon: '🚀', value: '48', label: 'Performance Endpoints', desc: 'Ads & Promotion API' },
-      { icon: '📂', value: '62', label: 'Business Categories', desc: 'Structured Namespaces' },
-      { icon: '⚡', value: 'Daily', label: 'Automated Sync', desc: 'OpenAPI Auto-Inspection' },
-    ]
-  }
+  const [products, ads, groups, date, caption] = labels[props.lang]
   return [
-    { icon: '📦', value: '483', label: 'Seller 卖家核心接口', desc: '商品、库存、订单履约全覆盖' },
-    { icon: '🚀', value: '48', label: 'Performance 推广接口', desc: 'CPC 点击与 CPO 成交广告' },
-    { icon: '📂', value: '62', label: '标准业务模块', desc: '高内聚业务分类与字典' },
-    { icon: '⚡', value: '每日', label: '官方源自动化对账', desc: '无缝跟踪 Ozon 官方版本' },
+    { value: seller.count, label: products, desc: 'Seller API' },
+    { value: performance.count, label: ads, desc: 'Performance API' },
+    { value: seller.groups + performance.groups, label: groups, desc: 'Seller + Performance' },
+    { value: [seller.checked, performance.checked].includes('—') ? '—'
+        : [seller.checked, performance.checked].sort()[0], label: date, desc: caption }
   ]
 })
 </script>
@@ -51,7 +44,7 @@ const stats = computed(() => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
-  margin: 24px 0 32px 0;
+  margin: 0 0 32px;
 }
 
 .stat-card {
@@ -68,12 +61,6 @@ const stats = computed(() => {
   border-color: var(--vp-c-brand-1);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.stat-icon {
-  font-size: 32px;
-  margin-right: 16px;
-  flex-shrink: 0;
 }
 
 .stat-info {

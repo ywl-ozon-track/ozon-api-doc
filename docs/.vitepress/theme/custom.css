@@ -1,5 +1,114 @@
 @import './badge.css';
 
+:root {
+  --vp-c-brand-1: #0055e6;
+  --vp-c-brand-2: #004acb;
+  --vp-c-brand-3: #005bff;
+  --vp-c-brand-soft: rgb(0 91 255 / 11%);
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vp-button-brand-hover-bg: #004acb;
+  --vp-button-brand-active-bg: #003ca9;
+}
+:root.dark {
+  --vp-c-brand-1: #87b6ff;
+  --vp-c-brand-2: #679fff;
+  --vp-c-brand-soft: rgb(59 137 255 / 18%);
+}
+:root[data-brand="Lotmi"] {
+  --vp-c-brand-1: #007334;
+  --vp-c-brand-2: #00833c;
+  --vp-c-brand-3: #01dd29;
+  --vp-c-brand-soft: rgb(1 205 55 / 12%);
+  --vp-button-brand-text: #062813;
+  --vp-button-brand-hover-text: #062813;
+  --vp-button-brand-hover-bg: #21ef4b;
+  --vp-button-brand-active-text: #062813;
+  --vp-button-brand-active-bg: #00c128;
+}
+:root.dark[data-brand="Lotmi"] {
+  --vp-c-brand-1: #4bea72;
+  --vp-c-brand-2: #36cc5b;
+}
+
+.brand-picker {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: 20px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 99px;
+  padding: 3px;
+}
+.brand-picker button {
+  min-width: 54px;
+  padding: 0 9px;
+  border-radius: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--vp-c-text-2);
+  transition: background-color .18s, color .18s;
+}
+.brand-picker button:hover { color: var(--vp-c-brand-1); }
+.brand-picker button[aria-pressed="true"] {
+  background: var(--vp-c-brand-3);
+  color: var(--vp-button-brand-text);
+}
+.brand-picker button:focus-visible { outline: 2px solid var(--vp-c-brand-1); }
+.VPNavBarTitle .logo { border-radius: 6px; width: var(--vp-nav-logo-height); }
+
+@media (max-width: 959px) {
+  .Layout .VPNav { position: sticky; background: var(--vp-nav-bg-color); }
+  .Layout .VPLocalNav { top: var(--vp-nav-height); }
+}
+@media (max-width: 1099px) {
+  .VPHomeHero.VPHero .image { display: none; }
+}
+.VPHomeHero.VPHero .image-container { transform: none; justify-content: flex-end; }
+.sample-request {
+  width: min(410px, 100%);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  box-shadow: 0 15px 55px var(--vp-c-brand-soft);
+  overflow: hidden;
+}
+.sample-request:hover { border-color: var(--vp-c-brand-1); }
+.sample-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 22px;
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+}
+.sample-title img { border-radius: 6px; }
+.sample-title span { color: var(--vp-c-brand-1); margin-left: auto; }
+.sample-request code, .sample-request pre {
+  display: block;
+  padding: 18px 22px;
+  font: 14px/1.7 var(--vp-font-family-mono);
+}
+.sample-request b { color: var(--vp-c-brand-1); }
+.sample-request pre { padding-top: 0; color: var(--vp-c-text-2); }
+
+/* Keep native search and the mobile drawer reachable on narrow screens. */
+@media (min-width: 768px) and (max-width: 1399px) {
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys { display: none; }
+  .VPNavBar .DocSearch-Button { min-width: 36px; padding: 0; width: 36px; }
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon { margin: 0; }
+  .VPNavBar .VPNavBarSearch { padding-left: 8px; }
+  .VPNavBar .VPNavBarMenuLink, .VPNavBar .VPNavBarMenuGroup .button { padding: 0 7px; }
+}
+@media (max-width: 899px) {
+  .VPNavBarTitle .title > span { display: none; }
+  .VPNavBarTitle .title::after { content: 'API'; }
+}
+@media (max-width: 767px) {
+  .brand-picker { margin-left: 0; }
+  .brand-picker button { min-width: 48px; padding: 0 6px; line-height: 32px; }
+}
+
 /* ============================================================
    Ozon API 镜像交互文档 - 现代纯原生主题视觉样式增强
    ============================================================ */
@@ -34,9 +143,13 @@
 }
 
 /* API 文档内表格展示优化 */
+@media (min-width: 960px) {
+  .vp-doc table {
+    display: table;
+  }
+}
 .vp-doc table {
   width: 100%;
-  display: table;
   border-collapse: collapse;
   margin: 16px 0;
 }

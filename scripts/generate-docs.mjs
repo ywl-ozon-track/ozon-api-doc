@@ -519,7 +519,7 @@ function generateOverviewPages(langRoot, lang, prefix, sellerGroups, perfGroups)
   const ui = UI_STRINGS[lang] || UI_STRINGS.zh;
 
   // 1. Seller 概览页
-  const sellerTitle = lang === 'zh' ? 'Ozon 卖家核心 API (Seller API)' : lang === 'ru' ? 'Ozon Seller API (Основной API продавца)' : 'Ozon Seller API';
+  const sellerTitle = lang === 'zh' ? '卖家核心 API (Seller API)' : lang === 'ru' ? 'Seller API (Основной API продавца)' : 'Seller API';
   const sellerDesc = lang === 'zh' 
     ? '全面涵盖 Ozon 跨境开店所必需的商品刊登、价格与库存同步、订单履约发货、类目属性与财务结算等 480+ 个端点。'
     : lang === 'ru'
@@ -551,7 +551,7 @@ ${sellerDesc}
   fs.writeFileSync(path.join(langRoot, 'seller/index.md'), sellerMd, 'utf8');
 
   // 2. Performance 概览页
-  const perfTitle = lang === 'zh' ? 'Ozon 广告营销推广 API (Performance API)' : lang === 'ru' ? 'Ozon Performance API (Реклама и продвижение)' : 'Ozon Performance API';
+  const perfTitle = lang === 'zh' ? '广告营销推广 API (Performance API)' : lang === 'ru' ? 'Performance API (Реклама и продвижение)' : 'Performance API';
   const perfDesc = lang === 'zh'
     ? '涵盖 Ozon 官方 CPC 点击付费、搜索排位推广（CPO）、广告效果归因统计及外部流量分析等 48+ 个核心端点。'
     : lang === 'ru'

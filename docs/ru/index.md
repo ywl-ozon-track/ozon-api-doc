@@ -1,32 +1,24 @@
 ---
 layout: home
-
 hero:
-  name: "Ozon Developer API"
-  text: "Зеркало документации на VitePress"
-  tagline: "Оригинальная спецификация OpenAPI 3.0 · Быстрый поиск · Автоматическая синхронизация"
+  name: "API"
+  text: "Документация для продавцов"
+  tagline: "Методы, параметры и примеры запросов на cURL, Python и Node.js."
   actions:
     - theme: brand
-      text: 📦 Seller API
+      text: Seller API
       link: /ru/seller/
     - theme: alt
-      text: 🚀 Performance API
+      text: Performance API
       link: /ru/performance/
     - theme: alt
-      text: 📝 История изменений
+      text: Изменения
       link: /ru/changelog
-
-features:
-  - icon: ⚡
-    title: Мгновенная загрузка
-    details: Чистый VitePress без тяжелых iframe. Все методы доступны в виде статических страниц.
-  - icon: 🔍
-    title: Локальный полнотекстовый поиск
-    details: Мгновенный поиск по путям, параметрам и описаниям методов.
-  - icon: 🛡️
-    title: Актуальность данных
-    details: Ежедневная сверка и обновление спецификаций напрямую с docs.ozon.ru через GitHub Actions.
 ---
 
 <ApiStats lang="ru" />
+
+**Поиск по документации** · Нажмите Ctrl / ⌘ + K для поиска по пути, полю или ключевому слову.
+
+Зеркало сообщества · Обе темы используют одну спецификацию и те же адреса API.
 

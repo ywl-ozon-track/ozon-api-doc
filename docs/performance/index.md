@@ -1,8 +1,8 @@
 ---
-title: "Ozon 广告营销推广 API (Performance API)"
+title: "广告营销推广 API (Performance API)"
 ---
 
-# Ozon 广告营销推广 API (Performance API)
+# 广告营销推广 API (Performance API)
 
 涵盖 Ozon 官方 CPC 点击付费、搜索排位推广（CPO）、广告效果归因统计及外部流量分析等 48+ 个核心端点。
 

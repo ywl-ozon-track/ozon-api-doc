@@ -2,9 +2,12 @@ name: Daily OpenAPI Sync & PR Bot
 
 on:
   schedule:
-    # 每天北京时间中午 12:00 (对应 UTC 04:00) 自动触发巡检与对账
     - cron: '0 4 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: sync-openapi
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -12,33 +15,73 @@ permissions:
 
 jobs:
   sync-specs:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Sync upstream specs
-        run: python scripts/sync_specs.py
-
-      - name: Generate diff report
-        id: diff
+      - name: Check upstream snapshots
+        id: sync
         run: |
-          python scripts/diff_analyzer.py > pr_report.md
-          cat pr_report.md
+          python scripts/sync_specs.py
+          changes=$(git diff --name-only HEAD -- specs 'docs/public/ozon-*-openapi.json')
+          if [[ -z "$changes" ]]; then
+            echo "No OpenAPI changes detected." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          python scripts/diff_analyzer.py > "$RUNNER_TEMP/pr_report.md"
+          cat "$RUNNER_TEMP/pr_report.md" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Create Pull Request (Never commit directly to main)
-        uses: peter-evans/create-pull-request@v6
+      - uses: actions/setup-node@v4
+        if: steps.sync.outputs.changed == 'true'
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore(specs): sync latest official Ozon OpenAPI definitions"
-          branch: "bot/sync-ozon-specs"
-          delete-branch: true
-          title: "🤖 [Automated] Sync latest Ozon OpenAPI specifications"
-          body-path: pr_report.md
-          labels: "automated-sync, api-docs"
-          reviewers: "VincentZyu233"
+          node-version: 22
+          cache: npm
+
+      - name: Regenerate and build all three languages
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          npm ci
+          npm run generate
+          npm run build:pages
+
+      - name: Publish review branch and request a PR
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- specs 'docs/public/ozon-*-openapi.json' 'docs/.vitepress/sidebar-*.json' \
+            docs/{,en/,ru/}{seller,performance}
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'chore(specs): refresh OpenAPI snapshots and multilingual docs'
+
+          # Reuse the same review branch on repeated checks. Never force-push.
+          branch="bot/openapi-$(git rev-parse --short=12 HEAD:specs)"
+          git config --local credential.https://github.com.helper '!gh auth git-credential'
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -z "$existing" ]]; then
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          pr=$(gh pr list --state open --base main --head "$branch" --json url --jq '.[0].url // empty')
+          if [[ -n "$pr" ]]; then
+            echo "$pr" >> "$GITHUB_STEP_SUMMARY"
+          elif gh pr create --base main --head "$branch" --title "Sync OpenAPI snapshots and docs" \
+            --body-file "$RUNNER_TEMP/pr_report.md" > "$RUNNER_TEMP/result" 2>&1; then
+            cat "$RUNNER_TEMP/result" >> "$GITHUB_STEP_SUMMARY"
+          elif grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/result"; then
+            url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            echo "::warning::Organization policy blocks automatic PRs. Review the proposed update: $url"
+            echo "[Create a PR manually]($url) — automatic PRs are disabled by policy." >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat "$RUNNER_TEMP/result"
+            exit 1
+          fi

@@ -21,14 +21,28 @@ const sidebarZh = loadSidebar('zh')
 const sidebarRu = loadSidebar('ru')
 const sidebarEn = loadSidebar('en')
 
+// Read only summary values at build time, never ship the full specs in the JS bundle.
+function statsFor(api: 'seller' | 'performance') {
+  const spec = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../../specs/ozon-${api}-openapi.json`), 'utf8'))
+  const items: { items?: unknown[] }[] = sidebarZh[`/${api}/`]
+  const groups = items.flatMap(group => group.items ? [group.items.length] : [])
+  return {
+    count: groups.reduce((sum, count) => sum + count, 0),
+    groups: groups.length,
+    checked: spec['x-source']?.checked_at?.slice(0, 10) || '—'
+  }
+}
+
 export default defineConfig({
-  title: 'Ozon API 镜像交互文档',
-  description: 'Ozon 官方 Seller API & Performance API 全量镜像与原生交互参考 (纯 VitePress 渲染 · 默认中文 · 多语言支持)',
+  vite: {
+    define: { __API_STATS__: JSON.stringify({ seller: statsFor('seller'), performance: statsFor('performance') }) }
+  },
+  title: 'Ozon API 镜像站',
+  description: 'Ozon / Lotmi · Seller API & Performance API · 社区维护的三语 OpenAPI 镜像',
   base: '/ozon-api-doc/',
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/ozon-api-doc/logo.png' }],
-    ['link', { rel: 'icon', type: 'image/x-icon', href: '/ozon-api-doc/favicon.ico' }],
-    ['link', { rel: 'shortcut icon', href: '/ozon-api-doc/favicon.ico' }],
+    ['script', {}, 'try{if(localStorage.getItem("ozon-api-doc:brand")==="Lotmi")document.documentElement.dataset.brand="Lotmi"}catch{}'],
+    ['link', { rel: 'icon', href: '/ozon-api-doc/logo.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/ozon-api-doc/logo.png' }],
     ['meta', { name: 'theme-color', content: '#005bff' }]
   ],
@@ -65,10 +79,7 @@ export default defineConfig({
         }
       }
     },
-    footer: {
-      message: '数据源直连 Ozon 官方公开 OpenAPI 3.0 规范 · 纯 VitePress 原生矩阵渲染',
-      copyright: 'Copyright © 2026 YWL Ozon Track Team'
-    }
+    footer: { copyright: 'Copyright © 2026 YWL Ozon Track Team' }
   },
   locales: {
     // 默认语言：简体中文
@@ -78,18 +89,9 @@ export default defineConfig({
       themeConfig: {
         siteTitle: 'Ozon API 镜像站',
         nav: [
-          { text: '首页', link: '/' },
-          { text: '📦 Seller API (卖家核心)', link: '/seller/' },
-          { text: '🚀 Performance API (广告营销)', link: '/performance/' },
-          { text: '📝 对账流水', link: '/changelog' },
-          {
-            text: '🔗 官方入口',
-            items: [
-              { text: 'Seller API 官方文档', link: 'https://docs.ozon.ru/api/seller/' },
-              { text: 'Performance API 官方文档', link: 'https://docs.ozon.ru/api/performance/' },
-              { text: 'Ozon 卖家登录中心', link: 'https://seller.ozon.ru/' }
-            ]
-          }
+          { text: 'Seller API', link: '/seller/' },
+          { text: 'Performance API', link: '/performance/' },
+          { text: '更新记录', link: '/changelog' }
         ],
         sidebar: sidebarZh,
         outline: {
@@ -102,22 +104,14 @@ export default defineConfig({
     ru: {
       label: 'Русский',
       lang: 'ru-RU',
+      title: 'Ozon API Документация',
       link: '/ru/',
       themeConfig: {
         siteTitle: 'Ozon API Документация',
         nav: [
-          { text: 'Главная', link: '/ru/' },
-          { text: '📦 Seller API', link: '/ru/seller/' },
-          { text: '🚀 Performance API', link: '/ru/performance/' },
-          { text: '📝 Изменения', link: '/ru/changelog' },
-          {
-            text: '🔗 Официальные ссылки',
-            items: [
-              { text: 'Официальная документация Seller API', link: 'https://docs.ozon.ru/api/seller/' },
-              { text: 'Официальная документация Performance API', link: 'https://docs.ozon.ru/api/performance/' },
-              { text: 'Кабинет продавца Ozon', link: 'https://seller.ozon.ru/' }
-            ]
-          }
+          { text: 'Seller API', link: '/ru/seller/' },
+          { text: 'Performance API', link: '/ru/performance/' },
+          { text: 'Изменения', link: '/ru/changelog' }
         ],
         sidebar: sidebarRu,
         outline: {
@@ -130,22 +124,14 @@ export default defineConfig({
     en: {
       label: 'English',
       lang: 'en-US',
+      title: 'Ozon API Docs',
       link: '/en/',
       themeConfig: {
         siteTitle: 'Ozon API Docs',
         nav: [
-          { text: 'Home', link: '/en/' },
-          { text: '📦 Seller API', link: '/en/seller/' },
-          { text: '🚀 Performance API', link: '/en/performance/' },
-          { text: '📝 Changelog', link: '/en/changelog' },
-          {
-            text: '🔗 Official Links',
-            items: [
-              { text: 'Official Seller API Docs', link: 'https://docs.ozon.ru/api/seller/' },
-              { text: 'Official Performance API Docs', link: 'https://docs.ozon.ru/api/performance/' },
-              { text: 'Ozon Seller Portal', link: 'https://seller.ozon.ru/' }
-            ]
-          }
+          { text: 'Seller API', link: '/en/seller/' },
+          { text: 'Performance API', link: '/en/performance/' },
+          { text: 'Changelog', link: '/en/changelog' }
         ],
         sidebar: sidebarEn,
         outline: {

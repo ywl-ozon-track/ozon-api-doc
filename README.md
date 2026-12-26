@@ -1,4 +1,4 @@
-# Ozon 开发者 API 全量交互式镜像站 (OpenAPI 3.0)
+# Ozon / Lotmi 开发者 API 文档镜像站 (OpenAPI 3.0)
 
 [![GitHub Pages Deployment](https://github.com/ywl-ozon-track/ozon-api-doc/actions/workflows/deploy-pages.yml/badge.svg)](https://ywl-ozon-track.github.io/ozon-api-doc/)
 [![API Sync & PR Bot](https://github.com/ywl-ozon-track/ozon-api-doc/actions/workflows/cron-sync-pr.yml/badge.svg)](https://github.com/ywl-ozon-track/ozon-api-doc/actions/workflows/cron-sync-pr.yml)
@@ -9,7 +9,7 @@
 
 > 🚀 **在线镜像访问入口**: [https://ywl-ozon-track.github.io/ozon-api-doc/](https://ywl-ozon-track.github.io/ozon-api-doc/)
 
-本项目是 **Ozon 官方开发者 API 文档（Seller API & Performance API）** 的现代化纯 VitePress 原生矩阵镜像站。默认中文友好，支持中/俄/英三语无缝切换，搭载 Minisearch 离线毫秒级全文检索与每日自动化巡检对账流水线。
+社区维护的 Seller API 与 Performance API 文档，支持中文、俄语和英语。右上角可以切换 Ozon / Lotmi 外观和卖家入口，浏览器会记住选择。两者共用同一套规范，切换不会修改示例中的请求地址、语言或深浅色偏好。绿色 L 是本站设计的主题图标，并非官方商标文件。
 
 ---
 
@@ -35,7 +35,8 @@
    - 集成高性能本地搜索引擎，支持接口路径（如 `/v1/roles`、`/v1/product/import-prices`）、HTTP 方法、参数名与中文/俄文字段的即打即搜。
 
 4. **GitHub Actions 每日对账 Bot (PR 审批驱动)**：
-   - 每天自动定时比对 Ozon 官方源（docs.ozon.ru），变更自动生成 PR 审查报告，保障规范变动清晰可溯。
+   - 每天 UTC 04:00 检查 [MissiaL/ozon-api 快照](https://github.com/MissiaL/ozon-api/tree/main/references)。首页日期来自规范的 `x-source.checked_at`，不是巡检日期。超过 30 天会在 Actions 中提醒。
+   - 无变化时跳过构建和建 PR。有变化时运行 `npm run generate` 和 `npm run build:pages`，将结果推送到按规范版本命名的审阅分支。如果组织禁止自动建 PR，请从运行摘要中的链接手动创建。只有合并到 main 才会发布变更。
 
 ---
 
@@ -59,6 +60,7 @@ npm run docs:preview
 
 ## 📄 官方文档溯源
 
+- **Lotmi Seller API 中文入口**: [https://docs.lotmi.cn/api/seller/zh/](https://docs.lotmi.cn/api/seller/zh/)
 - **Ozon Seller API 官方主站**: [https://docs.ozon.ru/api/seller/](https://docs.ozon.ru/api/seller/)
 - **Ozon Performance API 官方主站**: [https://docs.ozon.ru/api/performance/](https://docs.ozon.ru/api/performance/)
 - **Ozon 官方 OpenAPI 规范源**:

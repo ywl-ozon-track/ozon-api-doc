@@ -1,32 +1,24 @@
 ---
 layout: home
-
 hero:
-  name: "Ozon Developer API"
-  text: "High-Performance API Docs on VitePress"
-  tagline: "Official OpenAPI 3.0 Specs · Full-text Search · Daily Automated Sync"
+  name: "Developer API"
+  text: "Seller & Performance"
+  tagline: "Explore endpoints, check parameters and copy cURL, Python or Node.js examples."
   actions:
     - theme: brand
-      text: 📦 Browse Seller API
+      text: Seller API
       link: /en/seller/
     - theme: alt
-      text: 🚀 Browse Performance API
+      text: Performance API
       link: /en/performance/
     - theme: alt
-      text: 📝 Changelog
+      text: Changelog
       link: /en/changelog
-
-features:
-  - icon: ⚡
-    title: Pure VitePress SSG
-    details: Instant page load without heavy iframes. Fully static markdown pages for all 530+ endpoints.
-  - icon: 🔍
-    title: Local Full-text Search
-    details: Blazing-fast search powered by Minisearch across all paths, parameters, and descriptions.
-  - icon: 🛡️
-    title: Automated Daily Sync
-    details: Directly synced with official docs.ozon.ru through automated GitHub Actions workflows.
 ---
 
 <ApiStats lang="en" />
+
+**Search the docs** · Press Ctrl / ⌘ + K to find an endpoint, field or keyword.
+
+Community mirror · Both themes use the same specification and API hosts.
 

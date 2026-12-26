@@ -1,8 +1,8 @@
 ---
-title: "Ozon Seller API"
+title: "Seller API"
 ---
 
-# Ozon Seller API
+# Seller API
 
 Comprehensive API endpoints for managing products, inventory, prices, FBS/FBO fulfillment orders, and financial reports on Ozon.
 
