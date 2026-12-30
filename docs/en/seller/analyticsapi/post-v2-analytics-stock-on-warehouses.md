@@ -16,7 +16,7 @@ description: "Отчёт по остаткам и товарам"
 ::: details View Official Description (Russian)
 > 
 > <aside class="warning">
-> В будущем метод будет отключён. Переключитесь на <a href="#operation/AnalyticsAPI_AnalyticsStocks">/v1/analytics/stocks</a>.
+> 28 декабря 2026 года отключим метод. Переключитесь на <a href="#operation/AnalyticsAPI_AnalyticsStocks">/v1/analytics/stocks</a>.
 > </aside>
 > 
 > Метод для получения отчёта по остаткам и товарам в перемещении по складам Ozon.

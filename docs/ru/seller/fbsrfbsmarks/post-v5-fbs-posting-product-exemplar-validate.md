@@ -30,25 +30,141 @@ description: "Валидация кодов маркировки"
 
 Content-Type: `application/json`
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v5FbsPostingProductExemplarValidateV5Request"
+  "posting_number": "43210543-0123-4",
+  "products": [
+    {
+      "exemplars": [
+        {
+          "gtd": "GTD-100500/2026/0215",
+          "marks": [
+            {
+              "mark": "01046000123456789ABCDEF12345678",
+              "mark_type": "DATA_MATRIX"
+            },
+            {
+              "mark": "QR-9876543210ABCDEF1234567890",
+              "mark_type": "QR_CODE"
+            }
+          ],
+          "rnpt": "RNPT-100200300400500",
+          "weight": 1500
+        },
+        {
+          "gtd": "GTD-200300/2026/0301",
+          "marks": [
+            {
+              "mark": "01046000987654321FEDCBA654321",
+              "mark_type": "DATA_MATRIX"
+            }
+          ],
+          "rnpt": "RNPT-999888777666555",
+          "weight": 2200
+        }
+      ],
+      "product_id": 123456789
+    },
+    {
+      "exemplars": [
+        {
+          "gtd": "",
+          "marks": [
+            {
+              "mark": "INVALID-MARK-1234567890",
+              "mark_type": "UNKNOWN"
+            }
+          ],
+          "rnpt": "",
+          "weight": 0
+        }
+      ],
+      "product_id": 987654321
+    }
+  ]
 }
 ```
-:::
 
 ## Ответы сервера
 
 ### HTTP 200 - Результат валидации
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v5FbsPostingProductExemplarValidateV5Response"
+  "products": [
+    {
+      "error": "Продукт содержит невалидные экземпляры",
+      "exemplars": [
+        {
+          "errors": [
+            "Не указан вес экземпляра",
+            "Отсутствует номер РНПТ"
+          ],
+          "gtd": "GTD-100500/2026/0215",
+          "marks": [
+            {
+              "errors": [],
+              "mark": "01046000123456789ABCDEF12345678",
+              "mark_type": "DATA_MATRIX",
+              "valid": true
+            },
+            {
+              "errors": [
+                "Недействительный формат маркировки"
+              ],
+              "mark": "INVALID-MARK-123",
+              "mark_type": "UNKNOWN",
+              "valid": false
+            }
+          ],
+          "rnpt": "",
+          "valid": false,
+          "weight": 0
+        },
+        {
+          "errors": [],
+          "gtd": "GTD-200300/2026/0301",
+          "marks": [
+            {
+              "errors": [],
+              "mark": "01046000987654321FEDCBA654321",
+              "mark_type": "DATA_MATRIX",
+              "valid": true
+            }
+          ],
+          "rnpt": "RNPT-999888777666555",
+          "valid": true,
+          "weight": 2200
+        }
+      ],
+      "product_id": 123456789,
+      "valid": false
+    },
+    {
+      "error": "",
+      "exemplars": [
+        {
+          "errors": [],
+          "gtd": "GTD-300400/2026/0401",
+          "marks": [
+            {
+              "errors": [],
+              "mark": "QR-9876543210ABCDEF1234567890",
+              "mark_type": "QR_CODE",
+              "valid": true
+            }
+          ],
+          "rnpt": "RNPT-555444333222111",
+          "valid": true,
+          "weight": 1500
+        }
+      ],
+      "product_id": 987654321,
+      "valid": true
+    }
+  ]
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

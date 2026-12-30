@@ -14,7 +14,7 @@ description: "Этикетки для грузового места"
 - **Request URL**：`https://api-seller.ozon.ru/v2/posting/fbs/act/get-container-labels`
 
 ::: details View Official Description (Russian)
-> Метод создает этикетки для грузового места.
+> Метод создаёт этикетки для грузового места.
 :::
 
 ## Parameters

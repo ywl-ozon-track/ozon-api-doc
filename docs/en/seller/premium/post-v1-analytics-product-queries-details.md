@@ -70,6 +70,46 @@ Content-Type: `application/json`
 ```
 :::
 
+### HTTP 403 - Доступ запрещён
+
+::: details View Schema Definition
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 404 - Ответ не найден
+
+::: details View Schema Definition
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 409 - Конфликт запроса
+
+::: details View Schema Definition
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 500 - Внутренняя ошибка сервера
+
+::: details View Schema Definition
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
 ## Code Examples
 
 ::: code-group

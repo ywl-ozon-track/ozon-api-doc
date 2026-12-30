@@ -30,25 +30,97 @@ description: "Получить данные созданных экземпля�
 
 Content-Type: `application/json`
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v6FbsPostingProductExemplarCreateOrGetV6Request"
+  "posting_number": "200039812931"
 }
 ```
-:::
 
 ## Ответы сервера
 
 ### HTTP 200 - Данные экземпляров
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v6FbsPostingProductExemplarCreateOrGetV6Response"
+  "multi_box_qty": 2,
+  "posting_number": "200039812931",
+  "products": [
+    {
+      "exemplars": [
+        {
+          "exemplar_id": 1005001,
+          "gtd": "10702020/1234567/А0123456",
+          "is_gtd_absent": false,
+          "is_rnpt_absent": false,
+          "marks": [
+            {
+              "mark": "04612345678901!RU123456789ABC",
+              "mark_type": "CIS"
+            },
+            {
+              "mark": "01046123456789012121ABCDEFGHIJKLMNO",
+              "mark_type": "GTIN"
+            }
+          ],
+          "rnpt": "R0123456789",
+          "weight": 1500
+        },
+        {
+          "exemplar_id": 1005002,
+          "gtd": null,
+          "is_gtd_absent": true,
+          "is_rnpt_absent": false,
+          "marks": [
+            {
+              "mark": "04612345678902!RU987654321XYZ",
+              "mark_type": "CIS"
+            }
+          ],
+          "rnpt": "R9876543210",
+          "weight": 1500
+        }
+      ],
+      "has_imei": false,
+      "is_gtd_needed": false,
+      "is_jw_uin_needed": false,
+      "is_mandatory_mark_needed": true,
+      "is_mandatory_mark_possible": true,
+      "is_rnpt_needed": true,
+      "product_id": 987654321,
+      "quantity": 2,
+      "sealing_allowed": false,
+      "is_weight_needed": true,
+      "weight_max": 2000,
+      "weight_min": 1000
+    },
+    {
+      "exemplars": [
+        {
+          "exemplar_id": 1005003,
+          "gtd": null,
+          "is_gtd_absent": true,
+          "is_rnpt_absent": true,
+          "marks": [],
+          "rnpt": null,
+          "weight": 0
+        }
+      ],
+      "has_imei": true,
+      "is_gtd_needed": false,
+      "is_jw_uin_needed": false,
+      "is_mandatory_mark_needed": false,
+      "is_mandatory_mark_possible": false,
+      "is_rnpt_needed": false,
+      "product_id": 987654322,
+      "quantity": 1,
+      "sealing_allowed": false,
+      "is_weight_needed": false,
+      "weight_max": 0,
+      "weight_min": 0
+    }
+  ]
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

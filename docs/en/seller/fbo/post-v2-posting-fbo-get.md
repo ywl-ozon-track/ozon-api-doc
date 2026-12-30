@@ -60,6 +60,8 @@ Content-Type: `application/json`
     },
     "fact_delivery_date": "string",
     "in_process_at": "2021-09-01T00:34:56.103Z",
+    "is_extra_packed": false,
+    "is_sealed": false,
     "legal_info": {
       "company_name": "string",
       "inn": "string",
@@ -72,6 +74,10 @@ Content-Type: `application/json`
         "quantity": 1,
         "offer_id": "PS1033",
         "price": "137.00",
+        "selling_price": {
+          "amount": "137.00",
+          "currency": "RUB"
+        },
         "is_marketplace_buyout": true,
         "digital_codes": [],
         "currency_code": "RUB"

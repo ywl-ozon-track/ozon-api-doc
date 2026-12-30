@@ -13,10 +13,6 @@ description: "Согласовать акт"
 - **Method**：`POST`
 - **Request URL**：`https://api-seller.ozon.ru/v1/supply-order/act/accept`
 
-::: details View Official Description (Russian)
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2294-Novye-beta-metody-dlia-raboty-s-aktami-FBO/) в сообществе разработчиков Ozon for dev.
-:::
-
 ## Parameters
 
 | Parameter | In | Required | Description |

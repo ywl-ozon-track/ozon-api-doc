@@ -15,7 +15,7 @@ description: "Список товаров"
 
 ::: details View Official Description (Russian)
 > <aside class="warning">
->   23 ноября 2026 года отключим параметр <code>result.total</code> в ответе метода. Переключитесь на <code>result.total_items</code>.
+>   7 декабря 2026 года отключим параметр <code>result.total</code> в ответе метода. Переключитесь на <code>result.total_items</code>.
 > </aside> 
 > 
 > Метод для получения списка всех товаров.

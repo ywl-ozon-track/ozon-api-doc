@@ -16,10 +16,6 @@ description: "Включить или отключить транспортны�
 ::: details 查看官方详细说明 (Официальное описание)
 > Если в поставке создано грузоместо, отключить транспортные грузоместа не получится.
 > 
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2179-Novye-beta-metody-dlia-raboty-s-transportnymi-gruzr/) в сообществе разработчиков Ozon for dev.
-> 
-> [Подробнее о работе с транспортными грузоместами](https://dev.ozon.ru/start/525-Rabota-s-transportnymi-gruzomestami-TGM-v-postavkakh-FBO/)
-> 
 :::
 
 ## 请求参数

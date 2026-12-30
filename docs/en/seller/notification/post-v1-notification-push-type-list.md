@@ -13,11 +13,6 @@ description: "Получить типы пуш-уведомлений"
 - **Method**：`POST`
 - **Request URL**：`https://api-seller.ozon.ru/v1/notification/push-type/list`
 
-::: details View Official Description (Russian)
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/1978-Novye-beta-metody-dlia-upravleniia-podkliucheniiami-PUSH-uvedomlenii/) в сообществе разработчиков Ozon for dev.
-> 
-:::
-
 ## Parameters
 
 | Parameter | In | Required | Description |

@@ -37,25 +37,30 @@ description: "Частичная сборка отправления (верси
 
 Content-Type: `application/json`
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v4FbsPostingShipPackageV4Request"
+  "posting_number": "899991111-0001-1",
+  "products": [
+    {
+      "exemplarsIds": [
+        "3213123213"
+      ],
+      "product_id": 149618972,
+      "quantity": 3
+    }
+  ]
 }
 ```
-:::
 
 ## Ответы сервера
 
 ### HTTP 200 - Результат сборки отправления
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v4FbsPostingShipPackageV4Response"
+  "result": "899991111-0001"
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

@@ -13,6 +13,10 @@ description: "Обновить интервал поставки"
 - **Method**：`POST`
 - **Request URL**：`https://api-seller.ozon.ru/v1/supply-order/timeslot/update`
 
+::: details View Official Description (Russian)
+> Вы можете отправить не больше 300 запросов в час.
+:::
+
 ## Parameters
 
 | Parameter | In | Required | Description |

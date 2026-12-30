@@ -21,7 +21,7 @@ description: "Создать или обновить товар"
 > [/v4/product/info/limit](#operation/ProductAPI_GetUploadQuota). Если количество загрузок и обновлений товаров
 > превысит лимит, появится ошибка `item_limit_exceeded`.
 > 
-> У метода есть лимит на количество операций c товарами в минуту. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+> У метода есть лимит на количество операций с товарами в минуту. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
 > - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
 > - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
 > 
@@ -34,7 +34,7 @@ description: "Создать или обновить товар"
 > Например, если у вас установлена валюта юань, передавайте значение `CNY`, иначе вернётся ошибка.
 > 
 > Товар не будет создан или обновлён, если вы заполните неправильно или не укажете:
->    - **Обязательные характеристики**: характеристики отличаются для разных категорий — их можно посмотреть в [Базе знаний продавца](https://global-help.ozon.com/products/requirements/product-info/product-characteristics/#обязательные-характеристики) или получить методом [/v1/description-category/attribute](#operation/DescriptionCategoryAPI_GetAttributes).
+>    - **Обязательные характеристики**: характеристики отличаются для разных категорий — их можно посмотреть в [Базе знаний продавца](https://seller-edu.ozon.ru/libra/work-with-goods/trebovaniya-k-kartochkam-tovarov/characteristics) или получить методом [/v1/description-category/attribute](#operation/DescriptionCategoryAPI_GetAttributes).
 >    - **Реальные объёмно-весовые характеристики**: `depth`, `width`, `height`, `dimension_unit`, `weight`, `weight_unit`. Не пропускайте эти параметры в запросе и не указывайте 0.
 > 
 > Для некоторых характеристик можно использовать HTML-теги.
@@ -176,7 +176,7 @@ description: "Создать или обновить товар"
 > ## Загрузка таблицы размеров
 > Вы можете добавить в карточку товара таблицу размеров, созданную с помощью [конструктора](https://table-constructor.ozon.ru/visual-editor). Передайте её в массиве `attributes` в формате JSON как Rich-контент `id = 13164`. <br><br>
 > [Конструктор в формате JSON](https://table-constructor.ozon.ru/schema.json)<br>
-> [Подробнее о конструкторе в Базе знаний продавца](https://global-help.ozon.com/products/requirements/size-table-constructor/)
+> [Подробнее о конструкторе в Базе знаний продавца](https://seller-edu.ozon.ru/libra/work-with-goods/zagruzka-tovarov/zagruzka-media/size-constructor#зачем-нужен-конструктор)
 > 
 :::
 

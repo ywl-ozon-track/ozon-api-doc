@@ -94,9 +94,14 @@ Content-Type: `application/json`
     "products": [
       {
         "price": "1530.0000",
+        "selling_price": {
+          "amount": 1530,
+          "currency": "RUB"
+        },
         "offer_id": "SK-58 (малиновый)",
         "name": "Профессиональная плойка Cronier cr-2013 для афро кудрей 9 мм",
         "sku": 827098843,
+        "sealing_allowed": false,
         "quantity": 1,
         "dimensions": {
           "height": "150.00",
@@ -150,6 +155,16 @@ Content-Type: `application/json`
       "currency_code": "RUB",
       "floor": ""
     },
+    "tariffication_fact": {
+      "min_comission": {
+        "amount": "100",
+        "currency": "RUB"
+      },
+      "tariff_rate": 1,
+      "tariff_type": "sla_commission",
+      "extra_discount_rate": 0,
+      "defect_types": []
+    },
     "tariffication": {
       "current_tariff_rate": 1,
       "current_tariff_type": "no_discount",
@@ -160,6 +175,24 @@ Content-Type: `application/json`
       "next_tariff_charge": "50",
       "next_tariff_starts_at": "2026-03-31T09:00:01Z",
       "next_tariff_charge_currency_code": "RUB"
+    },
+    "tariffication_tariffs": {
+      "base_tariff": {
+        "tariff_rate": 1,
+        "tariff_type": "sla_commission",
+        "amount": {
+          "amount": "100",
+          "currency": "RUB"
+        }
+      },
+      "extra_discount": {
+        "tariff_rate": 5,
+        "deadline_at": "2026-04-04T16:59:00Z",
+        "amount": {
+          "amount": "100",
+          "currency": "RUB"
+        }
+      }
     },
     "destination_place_id": 0,
     "destination_place_name": "",

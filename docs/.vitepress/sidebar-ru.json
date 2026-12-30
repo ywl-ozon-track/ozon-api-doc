@@ -137,10 +137,6 @@
         {
           "text": "Список товаров с некорректными ОВХ",
           "link": "/ru/seller/productapi/post-v1-product-info-wrong-volume"
-        },
-        {
-          "text": "Получить информацию о стоках на складах FBO",
-          "link": "/ru/seller/productapi/post-v1-product-info-stocks-by-warehouse-fbo"
         }
       ]
     },
@@ -175,6 +171,10 @@
           "link": "/ru/seller/pricesstocksapi/post-v4-product-info-stocks"
         },
         {
+          "text": "Получить информацию об остатках на складах FBO",
+          "link": "/ru/seller/pricesstocksapi/post-v1-product-info-stocks-by-warehouse-fbo"
+        },
+        {
           "text": "Получить информацию по остаткам на складе FBS и rFBS",
           "link": "/ru/seller/pricesstocksapi/post-v1-product-info-warehouse-stocks"
         },
@@ -191,7 +191,7 @@
           "link": "/ru/seller/pricesstocksapi/post-v1-product-import-prices"
         },
         {
-          "text": "Обновление таймера актуальности минимальной цены",
+          "text": "Обновить таймер актуальности ограничений для акций и стратегий",
           "link": "/ru/seller/pricesstocksapi/post-v1-product-action-timer-update"
         },
         {
@@ -441,6 +441,10 @@
           "link": "/ru/seller/certificationapi/post-v1-product-certificate-product-status-list"
         },
         {
+          "text": "Получить список товаров, которые привязаны к сертификату",
+          "link": "/ru/seller/certificationapi/post-v2-product-certificate-products-list"
+        },
+        {
           "text": "Список товаров, привязанных к сертификату",
           "link": "/ru/seller/certificationapi/post-v1-product-certificate-products-list"
         },
@@ -667,12 +671,24 @@
           "link": "/ru/seller/fbosupplyrequest/post-v1-cargoes-get"
         },
         {
+          "text": "Получить информацию о грузоместах",
+          "link": "/ru/seller/fbosupplyrequest/post-v2-cargoes-get"
+        },
+        {
           "text": "Удалить грузоместо в заявке на поставку",
           "link": "/ru/seller/fbosupplyrequest/post-v1-cargoes-delete"
         },
         {
+          "text": "Удалить грузоместа и транспортные грузоместа в заявке на поставку",
+          "link": "/ru/seller/fbosupplyrequest/post-v2-cargoes-delete"
+        },
+        {
           "text": "Информация о статусе удаления грузоместа",
           "link": "/ru/seller/fbosupplyrequest/post-v1-cargoes-delete-status"
+        },
+        {
+          "text": "Получить информацию о статусе удаления грузомест и транспортных грузомест",
+          "link": "/ru/seller/fbosupplyrequest/post-v2-cargoes-delete-status"
         },
         {
           "text": "Чек-лист по установке грузомест FBO",
@@ -685,10 +701,6 @@
         {
           "text": "Получить идентификатор этикетки для грузомест",
           "link": "/ru/seller/fbosupplyrequest/post-v1-cargoes-label-get"
-        },
-        {
-          "text": "Получить PDF с этикетками грузовых мест",
-          "link": "/ru/seller/fbosupplyrequest/get-v1-cargoes-label-file-file-guid"
         },
         {
           "text": "Отменить заявку на поставку",
@@ -721,6 +733,56 @@
         {
           "text": "Получить список складов продавца",
           "link": "/ru/seller/fbosupplyrequest/post-v1-warehouse-fbo-seller-list"
+        }
+      ]
+    },
+    {
+      "text": "📌 FBOTransport",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "Включить или отключить транспортные грузоместа в поставке",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-activate"
+        },
+        {
+          "text": "Получить статус включения или отключения транспортных грузомест",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-activate-status"
+        },
+        {
+          "text": "Создать транспортное грузоместо",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-create"
+        },
+        {
+          "text": "Получить статус создания транспортного грузоместа",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-create-status"
+        },
+        {
+          "text": "Связать или отвязать грузоместа и транспортные грузоместа",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-bind"
+        },
+        {
+          "text": "Получить статус связывания или отвязывания грузомест и транспортных грузомест",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-bind-status"
+        },
+        {
+          "text": "Получить информацию о грузоместах в поставках",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-supplies-get"
+        },
+        {
+          "text": "Сгенерировать этикетки для транспортных грузомест по идентификатору поставки",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-by-order-create"
+        },
+        {
+          "text": "Получить статус генерации этикеток для транспортных грузомест по идентификатору поставки",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-by-order-status"
+        },
+        {
+          "text": "Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-create"
+        },
+        {
+          "text": "Получить статус генерации этикеток транспортных грузомест по идентификатору грузоместа",
+          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-status"
         }
       ]
     },
@@ -831,7 +893,7 @@
           "link": "/ru/seller/deliveryfbs/post-v2-posting-fbs-digital-act-check-status"
         },
         {
-          "text": "Получить PDF c документами",
+          "text": "Получить PDF с документами",
           "link": "/ru/seller/deliveryfbs/post-v2-posting-fbs-act-get-pdf"
         },
         {
@@ -1181,6 +1243,10 @@
           "link": "/ru/seller/reportapi/post-v1-report-postings-create"
         },
         {
+          "text": "Получить отчёт о балансе",
+          "link": "/ru/seller/reportapi/post-v1-finance-balance"
+        },
+        {
           "text": "Финансовый отчёт",
           "link": "/ru/seller/reportapi/post-v1-finance-cash-flow-statement-list"
         },
@@ -1203,6 +1269,10 @@
         {
           "text": "Сгенерировать отчёт по продажам товаров с маркировкой",
           "link": "/ru/seller/reportapi/post-v1-report-marked-products-sales-create"
+        },
+        {
+          "text": "Получить позаказный отчёт о реализации товаров",
+          "link": "/ru/seller/reportapi/post-v1-report-realization-posting-create"
         }
       ]
     },
@@ -1445,18 +1515,6 @@
           "link": "/ru/seller/betamethod/post-v1-removal-from-stock-list"
         },
         {
-          "text": "Управлять скидкой от количества",
-          "link": "/ru/seller/betamethod/post-v1-product-stairway-discount-by-quantity-set"
-        },
-        {
-          "text": "Получить информацию о скидке от количества",
-          "link": "/ru/seller/betamethod/post-v1-product-stairway-discount-by-quantity-get"
-        },
-        {
-          "text": "Получить отчёт о балансе",
-          "link": "/ru/seller/betamethod/post-v1-finance-balance"
-        },
-        {
           "text": "Получить список заявок на скидку",
           "link": "/ru/seller/betamethod/post-v2-actions-discounts-task-list"
         },
@@ -1489,10 +1547,6 @@
           "link": "/ru/seller/betamethod/post-v1-posting-fbp-get"
         },
         {
-          "text": "Получить позаказный отчёт о реализации товаров",
-          "link": "/ru/seller/betamethod/post-v1-report-realization-posting-create"
-        },
-        {
           "text": "Получить зависимые характеристики",
           "link": "/ru/seller/betamethod/post-v1-description-category-dependent-attributes"
         },
@@ -1519,6 +1573,44 @@
         {
           "text": "Получить информацию о выполнении плана отгрузок",
           "link": "/ru/seller/betamethod/post-v1-supply-order-shipment-plan-compliance-get"
+        },
+        {
+          "text": "Получить информацию о возвратных коробках по штрихкоду с этикетки",
+          "link": "/ru/seller/betamethod/post-v1-return-box-get-by-barcode"
+        },
+        {
+          "text": "Получить несоответствия характеристик товаров",
+          "link": "/ru/seller/betamethod/post-v1-product-mismatches-list"
+        },
+        {
+          "text": "Получить список номеров отчётов о реализации товаров",
+          "link": "/ru/seller/betamethod/post-v1-report-finance-realization-list"
+        },
+        {
+          "text": "Получить идентификатор отчёта о реализации товаров по номеру",
+          "link": "/ru/seller/betamethod/post-v1-report-finance-realization-number-create"
+        },
+        {
+          "text": "Получить идентификатор позаказного отчёта о реализации товаров по номеру",
+          "link": "/ru/seller/betamethod/post-v1-report-finance-realization-number-posting-create"
+        }
+      ]
+    },
+    {
+      "text": "📌 ProductMarking",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "Получить информацию о маркировке товаров",
+          "link": "/ru/seller/productmarking/post-v1-product-marking-info-list"
+        },
+        {
+          "text": "Добавить GTIN",
+          "link": "/ru/seller/productmarking/post-v1-product-marking-gtin-add"
+        },
+        {
+          "text": "Удалить GTIN",
+          "link": "/ru/seller/productmarking/post-v1-product-marking-gtin-delete"
         }
       ]
     },
@@ -1753,98 +1845,40 @@
       ]
     },
     {
-      "text": "📌 Notification",
+      "text": "📌 ReviewAPIBeta",
       "collapsed": true,
       "items": [
         {
-          "text": "Подключить URL-адрес для уведомлений",
-          "link": "/ru/seller/notification/post-v1-notification-set"
+          "text": "Запустить запланированный сбор отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-planned-product-activate"
         },
         {
-          "text": "Изменить URL-адрес для уведомлений",
-          "link": "/ru/seller/notification/post-v1-notification-update"
+          "text": "Добавить товары в сбор отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-add"
         },
         {
-          "text": "Удалить URL-адрес для уведомлений",
-          "link": "/ru/seller/notification/post-v1-notification-delete"
+          "text": "Удалить товары из сбора отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-delete"
         },
         {
-          "text": "Проверить URL-адрес для уведомлений",
-          "link": "/ru/seller/notification/post-v1-notification-check"
+          "text": "Получить список товаров, которые участвуют в сборе отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-list"
         },
         {
-          "text": "Включить или выключить уведомления на URL-адрес",
-          "link": "/ru/seller/notification/post-v1-notification-enable"
+          "text": "Получить информацию о товарах в сборе отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-list-detailed"
         },
         {
-          "text": "Получить информацию по подключённым URL-адресам",
-          "link": "/ru/seller/notification/post-v1-notification-list"
+          "text": "Повторить сбор отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-repeat"
         },
         {
-          "text": "Получить типы пуш-уведомлений",
-          "link": "/ru/seller/notification/post-v1-notification-push-type-list"
-        }
-      ]
-    },
-    {
-      "text": "📌 FBOTransport",
-      "collapsed": true,
-      "items": [
-        {
-          "text": "Получить информацию о грузоместах",
-          "link": "/ru/seller/fbotransport/post-v2-cargoes-get"
+          "text": "Остановить или продолжить сбор отзывов",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-toggle"
         },
         {
-          "text": "Удалить грузоместа и транспортные грузоместа в заявке на поставку",
-          "link": "/ru/seller/fbotransport/post-v2-cargoes-delete"
-        },
-        {
-          "text": "Получить информацию о статусе удаления грузомест и транспортных грузомест",
-          "link": "/ru/seller/fbotransport/post-v2-cargoes-delete-status"
-        },
-        {
-          "text": "Включить или отключить транспортные грузоместа в поставке",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-activate"
-        },
-        {
-          "text": "Получить статус включения или отключения транспортных грузомест",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-activate-status"
-        },
-        {
-          "text": "Создать транспортное грузоместо",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-create"
-        },
-        {
-          "text": "Получить статус создания транспортного грузоместа",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-create-status"
-        },
-        {
-          "text": "Связать или отвязать грузоместа и транспортные грузоместа",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-bind"
-        },
-        {
-          "text": "Получить статус связывания или отвязывания грузомест и транспортных грузомест",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-transport-bind-status"
-        },
-        {
-          "text": "Получить информацию о грузоместах в поставках",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-supplies-get"
-        },
-        {
-          "text": "Сгенерировать этикетки для транспортных грузомест по идентификатору поставки",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-by-order-create"
-        },
-        {
-          "text": "Получить статус генерации этикеток для транспортных грузомеcт по идентификатору поставки",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-by-order-status"
-        },
-        {
-          "text": "Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-create"
-        },
-        {
-          "text": "Получить статус генерации этикеток транспортных грузомест по идентификатору грузоместа",
-          "link": "/ru/seller/fbotransport/post-v1-cargoes-label-transport-status"
+          "text": "Изменить цель по отзывам",
+          "link": "/ru/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-update-target"
         }
       ]
     },
@@ -1987,7 +2021,7 @@
           "link": "/ru/seller/deliveryfbp/post-v1-fbp-archive-list"
         },
         {
-          "text": "Cоздать задание на генерацию этикеток",
+          "text": "Создать задание на генерацию этикеток",
           "link": "/ru/seller/deliveryfbp/post-v1-fbp-label-create"
         },
         {
@@ -2211,7 +2245,7 @@
       "collapsed": true,
       "items": [
         {
-          "text": "Проверить доступность доставки для покупателя",
+          "text": "Проверить необходимость указания электронной почты покупателя",
           "link": "/ru/seller/deliveryapi/post-v1-delivery-check"
         },
         {
@@ -2251,6 +2285,10 @@
         {
           "text": "Создать заказ",
           "link": "/ru/seller/orderapi/post-v2-order-create"
+        },
+        {
+          "text": "Получить код выдачи заказа",
+          "link": "/ru/seller/orderapi/post-v1-order-code-get"
         }
       ]
     },
@@ -2269,6 +2307,40 @@
         {
           "text": "Получить маркировки экземпляров из отправления",
           "link": "/ru/seller/fbopostingapi/post-v1-posting-marks"
+        }
+      ]
+    },
+    {
+      "text": "📌 Notification",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "Подключить URL-адрес для уведомлений",
+          "link": "/ru/seller/notification/post-v1-notification-set"
+        },
+        {
+          "text": "Изменить URL-адрес для уведомлений",
+          "link": "/ru/seller/notification/post-v1-notification-update"
+        },
+        {
+          "text": "Удалить URL-адрес для уведомлений",
+          "link": "/ru/seller/notification/post-v1-notification-delete"
+        },
+        {
+          "text": "Проверить URL-адрес для уведомлений",
+          "link": "/ru/seller/notification/post-v1-notification-check"
+        },
+        {
+          "text": "Включить или выключить уведомления на URL-адрес",
+          "link": "/ru/seller/notification/post-v1-notification-enable"
+        },
+        {
+          "text": "Получить информацию по подключённым URL-адресам",
+          "link": "/ru/seller/notification/post-v1-notification-list"
+        },
+        {
+          "text": "Получить типы пуш-уведомлений",
+          "link": "/ru/seller/notification/post-v1-notification-push-type-list"
         }
       ]
     }

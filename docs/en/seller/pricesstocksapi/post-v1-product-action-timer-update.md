@@ -1,6 +1,6 @@
 ---
 title: "ProductAPI ActionTimerUpdate"
-description: "Обновление таймера актуальности минимальной цены"
+description: "Обновить таймер актуальности ограничений для акций и стратегий"
 ---
 
 # ProductAPI ActionTimerUpdate
@@ -32,7 +32,9 @@ Content-Type: `application/json`
 
 ```json
 {
-  "product_ids": 88787267123
+  "product_ids": [
+    "88787267123"
+  ]
 }
 ```
 

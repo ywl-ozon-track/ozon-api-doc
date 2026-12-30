@@ -14,7 +14,7 @@ description: "Список товаров, привязанных к серти�
 - **Request URL**：`https://api-seller.ozon.ru/v1/product/certificate/products/list`
 
 ::: details View Official Description (Russian)
-> <aside class="warning"> 28 сентября 2026 года отключим параметры <code>page</code> и <code>page_size</code> в запросе метода. Используйте параметры <code>last_id</code> и <code>limit</code>. </aside>
+> <aside class="warning"> 12 декабря 2026 года отключим метод. Переключитесь на <a href="#operation/ProductCertificateProductsListV2">/v2/product/certificate/products/list</a>. </aside>
 :::
 
 ## Parameters

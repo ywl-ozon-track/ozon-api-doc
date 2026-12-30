@@ -15,7 +15,7 @@ description: "Получить информацию о цене товара"
 
 ::: details 查看官方详细说明 (Официальное описание)
 > <aside class="warning">
-> 23 ноября 2026 года отключим параметр <code>total</code> в ответе метода. Переключитесь на <code>total_items</code>.
+> 7 декабря 2026 года отключим параметр <code>total</code> в ответе метода. Переключитесь на <code>total_items</code>.
 > 
 > Вы можете посмотреть историю обновления цен только в личном кабинете продавца.<br> <a href="https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#как-посмотреть-историю-обновления-цен">Подробнее об истории обновления цен в Базе знаний продавца</a>
 > </aside>
@@ -40,6 +40,7 @@ Content-Type: `application/json`
     "offer_id": [
       "356792"
     ],
+    "price_index_country": "RU",
     "product_id": [
       "243686911"
     ],
@@ -83,14 +84,28 @@ Content-Type: `application/json`
       },
       "price_indexes": {
         "color_index": "GREEN",
+        "competitor_index_data": {
+          "min_price": 2899.99,
+          "min_price_currency": "RUB",
+          "min_price_in_seller": 2899.99,
+          "min_price_in_seller_currency": "RUB",
+          "price_index_color": "GREEN",
+          "price_index_value": 0.95
+        },
         "ozon_index_data": {
           "min_price": 2899.99,
           "min_price_currency": "RUB",
+          "min_price_in_seller": 2899.99,
+          "min_price_in_seller_currency": "RUB",
+          "price_index_color": "GREEN",
           "price_index_value": 0.95
         },
         "external_index_data": {
           "min_price": 2799.99,
           "min_price_currency": "RUB",
+          "min_price_in_seller": 2799.99,
+          "min_price_in_seller_currency": "RUB",
+          "price_index_color": "GREEN",
           "price_index_value": 0.93
         }
       },
@@ -133,9 +148,20 @@ Content-Type: `application/json`
       },
       "price_indexes": {
         "color_index": "YELLOW",
+        "competitor_index_data": {
+          "min_price": 5899.99,
+          "min_price_currency": "RUB",
+          "min_price_in_seller": 5899.99,
+          "min_price_in_seller_currency": "RUB",
+          "price_index_color": "YELLOW",
+          "price_index_value": 0.98
+        },
         "ozon_index_data": {
           "min_price": 5899.99,
           "min_price_currency": "RUB",
+          "min_price_in_seller": 5899.99,
+          "min_price_in_seller_currency": "RUB",
+          "price_index_color": "YELLOW",
           "price_index_value": 0.98
         }
       },

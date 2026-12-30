@@ -28,13 +28,12 @@ description: "Проверить новый товарный состав"
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderContentUpdateValidationRequest"
+  "new_bundle_id": "test-bundle-12345-abcde-67890",
+  "supply_id": 3000007863
 }
 ```
-:::
 
 ## 返回响应
 
@@ -42,50 +41,40 @@ Content-Type: `application/json`
 
 ```json
 {
-  "editing_errors": [
-    "UNSPECIFIED"
-  ],
+  "editing_errors": [],
   "validated_assortment": {
     "approved_items": [
       {
-        "barcode": "string",
-        "item_link": "string",
-        "name": "string",
-        "offer_id": "string",
-        "origin_quantity": 0,
-        "origin_total_volume_in_litres": 0,
-        "quant": 0,
-        "quantity": 0,
-        "sku": 0,
-        "sku_quantity_limit": 0,
-        "total_volume_in_litres": 0
-      }
-    ],
-    "rejected_items": [
+        "sku": 1000123456,
+        "offer_id": "test-offer-123456",
+        "name": "Тестовый товар 1",
+        "barcode": "test-barcode-123456789",
+        "quantity": 10,
+        "origin_quantity": 10,
+        "quant": 1,
+        "total_volume_in_litres": 15.5,
+        "origin_total_volume_in_litres": 15.5,
+        "sku_quantity_limit": 100,
+        "item_link": "https://test-example.com/product/123456"
+      },
       {
-        "barcode": "string",
-        "name": "string",
-        "offer_id": "string",
-        "origin_quantity": 0,
-        "origin_total_volume_in_litres": 0,
-        "quantity": 0,
-        "rejection_reason": [
-          "UNSPECIFIED"
-        ],
-        "restrictions": {
-          "reasons_restrictions": [
-            "UNKNOWN"
-          ],
-          "sku_has_no_sales_in_days": 0,
-          "sku_quantity_limit": 0
-        },
-        "sku": 0,
-        "total_volume_in_litres": 0
+        "sku": 1000123457,
+        "offer_id": "test-offer-123457",
+        "name": "Тестовый товар 2",
+        "barcode": "test-barcode-123456790",
+        "quantity": 5,
+        "origin_quantity": 5,
+        "quant": 2,
+        "total_volume_in_litres": 8.2,
+        "origin_total_volume_in_litres": 8.2,
+        "sku_quantity_limit": 50,
+        "item_link": "https://test-example.com/product/123457"
       }
     ],
-    "total_approved_item_count": 0,
-    "total_approved_quantity": 0,
-    "total_approved_volume_in_litres": 0,
+    "rejected_items": [],
+    "total_approved_item_count": 2,
+    "total_approved_quantity": 15,
+    "total_approved_volume_in_litres": 23.7,
     "total_rejected_item_count": 0,
     "total_restricted_item_count": 0
   }

@@ -65,7 +65,7 @@ Content-Type: `application/json`
       "moderate_image_status": "SUCCESS",
       "user": {
         "id": "115568",
-        "type": "Сustomer"
+        "type": "Customer"
       }
     }
   ]

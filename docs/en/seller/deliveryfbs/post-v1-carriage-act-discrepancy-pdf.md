@@ -14,7 +14,8 @@ description: "Получить акт о расхождениях по отгр�
 - **Request URL**：`https://api-seller.ozon.ru/v1/carriage/act-discrepancy/pdf`
 
 ::: details View Official Description (Russian)
-> Акт о расхождениях доступен только для отгрузок в статусе `closed` и только для продавцов из СНГ.
+> Акт о расхождениях доступен только для отгрузок с `integration_type = ozon_trip` в статусе `closed` и только для продавцов из СНГ.
+> 
 :::
 
 ## Parameters

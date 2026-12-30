@@ -39,7 +39,7 @@ Content-Type: `application/json`
 ::: details View Schema Definition
 ```json
 {
-  "$ref": "#/components/schemas/extstatStatisticsRequestID"
+  "$ref": "#/components/schemas/extstatVendorStatisticsRequestID"
 }
 ```
 :::

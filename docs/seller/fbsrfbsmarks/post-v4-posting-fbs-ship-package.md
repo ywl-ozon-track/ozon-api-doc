@@ -38,25 +38,30 @@ description: "Частичная сборка отправления (верси
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v4FbsPostingShipPackageV4Request"
+  "posting_number": "899991111-0001-1",
+  "products": [
+    {
+      "exemplarsIds": [
+        "3213123213"
+      ],
+      "product_id": 149618972,
+      "quantity": 3
+    }
+  ]
 }
 ```
-:::
 
 ## 返回响应
 
 ### HTTP 200 - Результат сборки отправления
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v4FbsPostingShipPackageV4Response"
+  "result": "899991111-0001"
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

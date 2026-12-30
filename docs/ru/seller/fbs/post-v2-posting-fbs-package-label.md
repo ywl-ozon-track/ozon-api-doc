@@ -15,10 +15,8 @@ description: "Напечатать этикетку"
 - **Описание**：
 
 > <aside class="warning">
-> C 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
+> С 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
 > <a href="https://seller-edu.ozon.ru/libra/fbs/logistics-settings/metody#тестовыи-формат-этикетки">Подробнее о новых этикетках в Базе знаний продавца</a>
-> 
-> С 2 ноября 2026 года метод будет отключён. Переключитесь на <a href="#operation/PostingFbsPackageLabelCreate">/v3/posting/fbs/package-label/create</a> и <a href="#operation/PostingFbsPackageLabelGet">/v2/posting/fbs/package-label/get</a>.
 > 
 > Если вы работаете по схеме rFBS или rFBS Express, изучите процесс печати этикетки в <a href="https://seller-edu.ozon.ru/rfbs/scheme-of-work">Базе знаний продавца</a>.
 > </aside>

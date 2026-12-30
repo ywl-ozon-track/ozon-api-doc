@@ -49,7 +49,7 @@ Content-Type: `application/json`
 {
   "products": [
     {
-      "produсt_id": "14903",
+      "product_id": "14903",
       "offer_id": "PS0007",
       "sku": "146279508",
       "name": "Ароматизатор / Масло для бани / Эфирное масло \"Пихта\", 250 мл",

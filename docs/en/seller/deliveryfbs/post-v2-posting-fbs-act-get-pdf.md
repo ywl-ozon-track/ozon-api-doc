@@ -1,6 +1,6 @@
 ---
 title: "PostingAPI PostingFBSGetAct"
-description: "Получить PDF c документами"
+description: "Получить PDF с документами"
 ---
 
 # PostingAPI PostingFBSGetAct
@@ -15,7 +15,7 @@ description: "Получить PDF c документами"
 
 ::: details View Official Description (Russian)
 > С помощью метода можно получить:
-> - продацам из России — лист отгрузки и транспортную накладную;
+> - продавцам из России — лист отгрузки и транспортную накладную;
 > - продавцам из СНГ — акт и транспортную накладную.
 > 
 > Получите список доступных документов для отгрузки в параметре `available_actions` метода [/v1/carriage/get](#operation/CarriageGet).

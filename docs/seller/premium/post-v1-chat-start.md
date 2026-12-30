@@ -16,7 +16,7 @@ description: "Создать новый чат"
 ::: details 查看官方详细说明 (Официальное описание)
 > Доступно для продавцов с подпиской [Premium Plus](https://seller-edu.ozon.ru/seller-rating/about-rating/subscription-premium-plus) или [Premium Pro](https://seller-edu.ozon.ru/seller-rating/about-rating/podpiska-premium-pro).
 > 
-> Создает новый чат с покупателем по отправлению. Например, чтобы уточнить адрес или модель товара. 
+> Создаёт новый чат с покупателем по отправлению. Например, чтобы уточнить адрес или модель товара. 
 > 
 > Для отправлений:
 > - FBO — начать чат может только покупатель.

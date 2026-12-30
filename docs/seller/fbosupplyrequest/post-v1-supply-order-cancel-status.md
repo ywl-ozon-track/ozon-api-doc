@@ -24,25 +24,37 @@ description: "Получить статус отмены заявки на по�
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderCancelStatusRequest"
+  "operation_id": "test-supply-cancel-12345-abcde-67890"
 }
 ```
-:::
 
 ## 返回响应
 
 ### HTTP 200 - Статус отмены заявки на поставку
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderCancelStatusResponse"
+  "status": "SUCCESS",
+  "result": {
+    "is_order_cancelled": true,
+    "supplies": [
+      {
+        "supply_id": 3000007863,
+        "is_supply_cancelled": true,
+        "error_reasons": []
+      },
+      {
+        "supply_id": 3000007864,
+        "is_supply_cancelled": true,
+        "error_reasons": []
+      }
+    ]
+  },
+  "error_reasons": []
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

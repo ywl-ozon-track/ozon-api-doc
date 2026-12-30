@@ -14,7 +14,7 @@ description: "Передать отправление к отгрузке"
 - **Request URL**：`https://api-seller.ozon.ru/v2/posting/fbs/awaiting-delivery`
 
 ::: details View Official Description (Russian)
-> Передает спорные заказы к отгрузке. Статус отправления изменится на `awaiting_deliver`.
+> Передаёт спорные заказы к отгрузке. Статус отправления изменится на `awaiting_deliver`.
 :::
 
 ## Parameters

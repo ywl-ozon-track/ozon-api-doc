@@ -69,6 +69,46 @@ Content-Type: `application/json`
 ```
 :::
 
+### HTTP 403 - Доступ запрещён
+
+::: details Посмотреть схему данных (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 404 - Ответ не найден
+
+::: details Посмотреть схему данных (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 409 - Конфликт запроса
+
+::: details Посмотреть схему данных (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 500 - Внутренняя ошибка сервера
+
+::: details Посмотреть схему данных (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
 ## Примеры кода
 
 ::: code-group

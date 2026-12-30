@@ -28,25 +28,23 @@ description: "Информация о статусе редактировани�
 
 Content-Type: `application/json`
 
-::: details View Schema Definition
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderContentUpdateStatusRequest"
+  "operation_id": "test-content-update-12345-abcde-67890"
 }
 ```
-:::
 
 ## Responses
 
 ### HTTP 200 - Статус редактирования
 
-::: details View Schema Definition
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderContentUpdateStatusResponse"
+  "status": "SUCCESS",
+  "new_bundle_id": "test-bundle-12345-abcde-67890",
+  "errors": []
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

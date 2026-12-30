@@ -38,7 +38,7 @@ Content-Type: `application/json`
 ::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/extstatStatisticsRequestID"
+  "$ref": "#/components/schemas/extstatVendorStatisticsRequestID"
 }
 ```
 :::

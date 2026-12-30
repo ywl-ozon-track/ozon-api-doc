@@ -38,25 +38,23 @@ description: "Создание отгрузки"
 
 Content-Type: `application/json`
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1CarriageCreateRequest"
+  "all_blr_traceable": true,
+  "delivery_method_id": 323123321,
+  "departure_date": "2019-08-24T14:15:22Z"
 }
 ```
-:::
 
 ## Ответы сервера
 
 ### HTTP 200 - Информация об отгрузке
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1CarriageCreateResponse"
+  "carriage_id": 32323
 }
 ```
-:::
 
 ### HTTP 400 - Неверный параметр
 

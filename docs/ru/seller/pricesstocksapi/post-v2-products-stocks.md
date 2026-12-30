@@ -17,7 +17,7 @@ description: "Обновить количество товаров на скла
 > Позволяет изменить информацию о количестве товара в наличии.
 > 
 > <aside class="warning">
-> Переданный остаток — количество товара в наличии без учёта зарезервированных товаров. Перед обновлением остатков проверьте количество зарезервированных товаров с помощью метода <a href="#operation/ProductAPI_GetProductInfoStocksByWarehouseFbsV2">/v2/product/info/stocks-by-warehouse/fbs</a>.
+> Переданный остаток — количество товара в наличии без учёта зарезервированных товаров. Перед обновлением остатков проверьте количество зарезервированных товаров с помощью метода <a href="#operation/ProductAPI_GetProductInfoStocksByWarehouseFbsV2">/v2/product/info/stocks-by-warehouse/fbs</a> или <a href="#operation/ProductInfoWarehouseStocks">/v1/product/info/warehouse/stocks</a>.
 > </aside>
 > 
 > За один запрос можно изменить наличие для 100 пар товар-склад. С одного аккаунта продавца можно отправить до 80 запросов в минуту.

@@ -14,7 +14,10 @@ description: "Получить начисления по отправления�
 - **接口地址**：`https://api-seller.ozon.ru/v1/finance/accrual/postings`
 
 ::: details 查看官方详细说明 (Официальное описание)
+> Чтобы получить полный список начислений, используйте вместе с методом [/v1/finance/accrual/by-day](#operation/GetFinanceAccrualByDay).
+> 
 > Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2008-Novye-beta-metody-dlia-polucheniia-nachislenii/) в сообществе разработчиков Ozon for dev.
+> 
 :::
 
 ## 请求参数

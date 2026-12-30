@@ -133,12 +133,17 @@ Content-Type: `application/json`
           "offer_id": "S5200657-28",
           "name": "Кроссовки для мальчика демисезонные из натуральной кожи",
           "sku": 4116250392,
+          "sealing_allowed": false,
           "quantity": 1,
           "imei": [],
           "weight": 0.549,
           "product_color": "темно-синий",
           "price": {
             "amount": "300",
+            "currency": "RUB"
+          },
+          "selling_price": {
+            "amount": 300,
             "currency": "RUB"
           }
         }
@@ -212,6 +217,16 @@ Content-Type: `application/json`
         "products_requiring_weight": []
       },
       "scanit": "ii30525117479",
+      "tariffication_fact": {
+        "min_comission": {
+          "amount": "100",
+          "currency": "RUB"
+        },
+        "tariff_rate": 1,
+        "tariff_type": "sla_commission",
+        "extra_discount_rate": 0,
+        "defect_types": []
+      },
       "tariffication": {
         "current_tariff_rate": 3,
         "current_tariff_type": "commission",
@@ -228,6 +243,24 @@ Content-Type: `application/json`
         "next_tariff_charge": null,
         "next_tariff_min_charge": null,
         "next_tariff_starts_at": null
+      },
+      "tariffication_tariffs": {
+        "base_tariff": {
+          "tariff_rate": 1,
+          "tariff_type": "sla_commission",
+          "amount": {
+            "amount": "100",
+            "currency": "RUB"
+          }
+        },
+        "extra_discount": {
+          "tariff_rate": 5,
+          "deadline_at": "2026-04-04T16:59:00Z",
+          "amount": {
+            "amount": "100",
+            "currency": "RUB"
+          }
+        }
       },
       "external_order": {
         "is_external": false,

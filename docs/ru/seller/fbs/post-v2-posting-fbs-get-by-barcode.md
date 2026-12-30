@@ -47,6 +47,12 @@ Content-Type: `application/json`
     "shipment_date": "2025-01-29T18:00:00Z",
     "products": [
       {
+        "exemplars": [
+          {
+            "exemplar_id": 0,
+            "seal_number": "string"
+          }
+        ],
         "sku": 498274975,
         "name": "Стульчик для кормления ребенка",
         "quantity": 1,

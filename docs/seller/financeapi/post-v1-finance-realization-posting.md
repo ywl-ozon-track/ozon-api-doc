@@ -15,6 +15,8 @@ description: "Позаказный отчёт о реализации товар
 
 ::: details 查看官方详细说明 (Официальное описание)
 > <aside class="warning">
+> 17 января 2027 года отключим метод. Переключитесь на <a href="#operation/ReportFinanceRealizationList">/v1/report/finance/realization/list</a>, <a href="#operation/CreateFinanceRealizationNumberPostingReport">/v1/report/finance/realization/number/posting/create</a> и <a href="#operation/ReportAPI_ReportInfo">/v1/report/info</a>.
+> 
 > Метод недоступен для продавцов, которые заключили договор с ТОО «ОЗОН Маркетплейс Казахстан».
 > </aside>
 > 

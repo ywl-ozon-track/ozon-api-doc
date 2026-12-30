@@ -1,6 +1,6 @@
 ---
 title: "CargoesLabelTransportByOrderStatus"
-description: "Получить статус генерации этикеток для транспортных грузомеcт по идентификатору поставки"
+description: "Получить статус генерации этикеток для транспортных грузомест по идентификатору поставки"
 ---
 
 # CargoesLabelTransportByOrderStatus
@@ -12,13 +12,6 @@ description: "Получить статус генерации этикеток 
 - **Category**：📌 FBOTransport
 - **Method**：`POST`
 - **Request URL**：`https://api-seller.ozon.ru/v1/cargoes/label/transport-by-order/status`
-
-::: details View Official Description (Russian)
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2179-Novye-beta-metody-dlia-raboty-s-transportnymi-gruzr/) в сообществе разработчиков Ozon for dev.
-> 
-> [Подробнее о работе с транспортными грузоместами](https://dev.ozon.ru/start/525-Rabota-s-transportnymi-gruzomestami-TGM-v-postavkakh-FBO/)
-> 
-:::
 
 ## Parameters
 

@@ -14,7 +14,7 @@ description: "Данные аналитики"
 - **Request URL**：`https://api-seller.ozon.ru/v1/analytics/data`
 
 ::: details View Official Description (Russian)
-> Уĸажите период и метриĸи, ĸоторые нужно посчитать. В ответе будет аналитиĸа, сгруппированная по параметру `dimensions`.
+> Укажите период и метрики, которые нужно посчитать. В ответе будет аналитика, сгруппированная по параметру `dimensions`.
 > 
 > Для продавцов без подписки [Premium Plus](https://seller-edu.ozon.ru/seller-rating/about-rating/subscription-premium-plus):
 > - доступны данные за последние 3 месяца;

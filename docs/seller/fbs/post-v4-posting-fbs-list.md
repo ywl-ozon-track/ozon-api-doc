@@ -223,8 +223,13 @@ Content-Type: `application/json`
             "amount": "12990.00",
             "currency": "RUB"
           },
+          "selling_price": {
+            "amount": 12990,
+            "currency": "RUB"
+          },
           "product_color": "чёрный",
           "quantity": 1,
+          "sealing_allowed": false,
           "sku": 1904686181,
           "weight": 0.42
         },
@@ -239,6 +244,10 @@ Content-Type: `application/json`
           "offer_id": "h667722",
           "price": {
             "amount": "3490.00",
+            "currency": "RUB"
+          },
+          "selling_price": {
+            "amount": 3490,
             "currency": "RUB"
           },
           "product_color": "белый",
@@ -267,6 +276,16 @@ Content-Type: `application/json`
       "sorting_center": null,
       "status": "awaiting_packaging",
       "substatus": "posting_created",
+      "tariffication_fact": {
+        "min_comission": {
+          "amount": "100",
+          "currency": "RUB"
+        },
+        "tariff_rate": 1,
+        "tariff_type": "sla_commission",
+        "extra_discount_rate": 0,
+        "defect_types": []
+      },
       "tariffication": {
         "current_tariff_charge": {
           "amount": "100.00",
@@ -289,6 +308,24 @@ Content-Type: `application/json`
         "next_tariff_rate": 2.5,
         "next_tariff_starts_at": "2026-05-20T00:00:00.000Z",
         "next_tariff_type": "commission"
+      },
+      "tariffication_tariffs": {
+        "base_tariff": {
+          "tariff_rate": 1,
+          "tariff_type": "sla_commission",
+          "amount": {
+            "amount": "100",
+            "currency": "RUB"
+          }
+        },
+        "extra_discount": {
+          "tariff_rate": 5,
+          "deadline_at": "2026-04-04T16:59:00Z",
+          "amount": {
+            "amount": "100",
+            "currency": "RUB"
+          }
+        }
       },
       "tariffication_steps": [
         {

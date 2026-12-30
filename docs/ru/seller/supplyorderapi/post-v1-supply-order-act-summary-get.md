@@ -12,9 +12,6 @@ description: "Получить информацию об акте"
 - **Категория**：📌 SupplyOrderAPI
 - **HTTP-метод**：`POST`
 - **URL запроса**：`https://api-seller.ozon.ru/v1/supply-order/act/summary/get`
-- **Описание**：
-
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2294-Novye-beta-metody-dlia-raboty-s-aktami-FBO/) в сообществе разработчиков Ozon for dev.
 
 ## Параметры запроса
 

@@ -47,19 +47,79 @@ description: "Проверить и сохранить данные экземп
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v6FbsPostingProductExemplarSetV6Request"
+  "multi_box_qty": 1,
+  "posting_number": "AB-12345678",
+  "products": [
+    {
+      "exemplars": [
+        {
+          "exemplar_id": 1001,
+          "gtd": "10719040/123456/1234567",
+          "is_gtd_absent": false,
+          "is_rnpt_absent": false,
+          "marks": [
+            {
+              "mark": "0104630510533565216S96G2LpG8c",
+              "mark_type": "KIZ"
+            }
+          ],
+          "rnpt": "1234567890",
+          "weight": 1500
+        }
+      ],
+      "product_id": 987654
+    }
+  ]
 }
 ```
-:::
 
 ## 返回响应
 
 ### HTTP 200 - Запрос обработан
 
-### HTTP default - Ошибка
+### HTTP 400 - Неверный параметр
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 403 - Доступ запрещён
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 404 - Ответ не найден
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 409 - Конфликт запроса
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 500 - Внутренняя ошибка сервера
 
 ::: details 查看数据结构定义 (Schema)
 ```json

@@ -1,6 +1,6 @@
 ---
 title: "FbpAPI FbpCreateLabel"
-description: "Cоздать задание на генерацию этикеток"
+description: "Создать задание на генерацию этикеток"
 ---
 
 # FbpAPI FbpCreateLabel

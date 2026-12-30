@@ -24,25 +24,21 @@ description: "Отменить заявку на поставку"
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderCancelRequest"
+  "order_id": 2000007863
 }
 ```
-:::
 
 ## 返回响应
 
 ### HTTP 200 - Отмена заявки на поставку в процессе
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderCancelResponse"
+  "operation_id": "test-supply-cancel-12345-abcde-67890"
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

@@ -29,25 +29,27 @@ description: "Получить идентификатор этикетки дл�
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1CargoesLabelGetRequest"
+  "operation_id": "test-cargo-label-create-56789-abcde"
 }
 ```
-:::
 
 ## 返回响应
 
 ### HTTP 200 - Этикетка для грузомест
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1CargoesLabelGetResponse"
+  "status": "SUCCESS",
+  "result": {
+    "file_guid": "test-file-guid-12345-abcde-67890-fghij"
+  },
+  "errors": {
+    "error_reasons": []
+  }
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

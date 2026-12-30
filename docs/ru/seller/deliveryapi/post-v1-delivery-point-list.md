@@ -48,6 +48,16 @@ Content-Type: `application/json`
 ```
 :::
 
+### HTTP default - Ошибка
+
+::: details Посмотреть схему данных (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
 ## Примеры кода
 
 ::: code-group

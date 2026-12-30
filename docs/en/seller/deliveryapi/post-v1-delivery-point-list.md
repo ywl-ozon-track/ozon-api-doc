@@ -49,6 +49,16 @@ Content-Type: `application/json`
 ```
 :::
 
+### HTTP default - Ошибка
+
+::: details View Schema Definition
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
 ## Code Examples
 
 ::: code-group

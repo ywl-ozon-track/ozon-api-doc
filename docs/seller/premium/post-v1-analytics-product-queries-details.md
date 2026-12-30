@@ -70,6 +70,46 @@ Content-Type: `application/json`
 ```
 :::
 
+### HTTP 403 - Доступ запрещён
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 404 - Ответ не найден
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 409 - Конфликт запроса
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
+### HTTP 500 - Внутренняя ошибка сервера
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
 ## 调用示例代码
 
 ::: code-group

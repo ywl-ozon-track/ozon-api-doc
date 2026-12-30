@@ -12,12 +12,6 @@ description: "Связать или отвязать грузоместа и т�
 - **Категория**：📌 FBOTransport
 - **HTTP-метод**：`POST`
 - **URL запроса**：`https://api-seller.ozon.ru/v1/cargoes/transport/bind`
-- **Описание**：
-
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2179-Novye-beta-metody-dlia-raboty-s-transportnymi-gruzr/) в сообществе разработчиков Ozon for dev.
-> 
-> [Подробнее о работе с транспортными грузоместами](https://dev.ozon.ru/start/525-Rabota-s-transportnymi-gruzomestami-TGM-v-postavkakh-FBO/)
-> 
 
 ## Параметры запроса
 

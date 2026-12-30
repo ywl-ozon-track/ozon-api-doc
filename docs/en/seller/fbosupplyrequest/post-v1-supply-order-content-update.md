@@ -31,25 +31,40 @@ description: "Редактирование товарного состава"
 
 Content-Type: `application/json`
 
-::: details View Schema Definition
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderContentUpdateRequest"
+  "order_id": 2000007863,
+  "supply_id": 3000007863,
+  "items": [
+    {
+      "sku": 1000123456,
+      "quantity": 10,
+      "quant": 1
+    },
+    {
+      "sku": 1000123457,
+      "quantity": 5,
+      "quant": 2
+    },
+    {
+      "sku": 1000123458,
+      "quantity": 20,
+      "quant": 1
+    }
+  ]
 }
 ```
-:::
 
 ## Responses
 
 ### HTTP 200 - Товарный состав обновлён
 
-::: details View Schema Definition
 ```json
 {
-  "$ref": "#/components/schemas/v1SupplyOrderContentUpdateResponse"
+  "operation_id": "test-content-update-12345-abcde-67890",
+  "errors": []
 }
 ```
-:::
 
 ### HTTP default - Ошибка
 

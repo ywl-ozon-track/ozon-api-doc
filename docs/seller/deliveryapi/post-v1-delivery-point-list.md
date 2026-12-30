@@ -49,6 +49,16 @@ Content-Type: `application/json`
 ```
 :::
 
+### HTTP default - Ошибка
+
+::: details 查看数据结构定义 (Schema)
+```json
+{
+  "$ref": "#/components/schemas/rpcStatus"
+}
+```
+:::
+
 ## 调用示例代码
 
 ::: code-group

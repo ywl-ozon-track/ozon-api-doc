@@ -86,6 +86,10 @@ Content-Type: `application/json`
             "amount": "28990",
             "currency": "RUB"
           },
+          "selling_price": {
+            "amount": 28990,
+            "currency": "RUB"
+          },
           "digital_codes": []
         }
       ],
@@ -128,6 +132,8 @@ Content-Type: `application/json`
       "cancel_reason_id": 0,
       "created_at": "2026-05-10T23:59:51.653736Z",
       "in_process_at": "2026-05-11T00:00:07.716614Z",
+      "is_extra_packed": false,
+      "is_sealed": false,
       "additional_data": []
     }
   ]

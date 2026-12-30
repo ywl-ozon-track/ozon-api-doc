@@ -13,10 +13,6 @@ description: "Получить информацию об акте"
 - **请求方法**：`POST`
 - **接口地址**：`https://api-seller.ozon.ru/v1/supply-order/act/summary/get`
 
-::: details 查看官方详细说明 (Официальное описание)
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2294-Novye-beta-metody-dlia-raboty-s-aktami-FBO/) в сообществе разработчиков Ozon for dev.
-:::
-
 ## 请求参数
 
 | 参数名 | 位置 (In) | 必填 | 说明 |

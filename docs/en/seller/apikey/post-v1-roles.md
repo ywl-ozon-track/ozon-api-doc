@@ -14,7 +14,7 @@ description: "Получить список ролей и методов по AP
 - **Request URL**：`https://api-seller.ozon.ru/v1/roles`
 
 ::: details View Official Description (Russian)
-> Метод для получения информации и ролях и методах, привязанных к API-ключу.
+> Метод для получения информации о ролях и методах, привязанных к API-ключу.
 > 
 :::
 

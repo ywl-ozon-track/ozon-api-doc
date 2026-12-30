@@ -37,7 +37,7 @@ Content-Type: `application/json`
 {
   "action_id": 66011,
   "limit": 10,
-  "last_id": "bnVсbA=="
+  "last_id": "bnVcbA=="
 }
 ```
 
@@ -67,7 +67,7 @@ Content-Type: `application/json`
       }
     ],
     "total": 263,
-    "last_id": "bnVсbA=="
+    "last_id": "bnVcbA=="
   }
 }
 ```

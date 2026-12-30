@@ -13,11 +13,6 @@ description: "Удалить URL-адрес для уведомлений"
 - **请求方法**：`POST`
 - **接口地址**：`https://api-seller.ozon.ru/v1/notification/delete`
 
-::: details 查看官方详细说明 (Официальное описание)
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/1978-Novye-beta-metody-dlia-upravleniia-podkliucheniiami-PUSH-uvedomlenii/) в сообществе разработчиков Ozon for dev.
-> 
-:::
-
 ## 请求参数
 
 | 参数名 | 位置 (In) | 必填 | 说明 |

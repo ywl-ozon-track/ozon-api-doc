@@ -137,10 +137,6 @@
         {
           "text": "获取商品列表",
           "link": "/seller/productapi/post-v1-product-info-wrong-volume"
-        },
-        {
-          "text": "获取仓库",
-          "link": "/seller/productapi/post-v1-product-info-stocks-by-warehouse-fbo"
         }
       ]
     },
@@ -176,6 +172,10 @@
         },
         {
           "text": "获取仓库",
+          "link": "/seller/pricesstocksapi/post-v1-product-info-stocks-by-warehouse-fbo"
+        },
+        {
+          "text": "获取仓库",
           "link": "/seller/pricesstocksapi/post-v1-product-info-warehouse-stocks"
         },
         {
@@ -191,7 +191,7 @@
           "link": "/seller/pricesstocksapi/post-v1-product-import-prices"
         },
         {
-          "text": "Обновление таймера актуальности минимальной цены",
+          "text": "更新促销活动",
           "link": "/seller/pricesstocksapi/post-v1-product-action-timer-update"
         },
         {
@@ -441,6 +441,10 @@
           "link": "/seller/certificationapi/post-v1-product-certificate-product-status-list"
         },
         {
+          "text": "获取商品",
+          "link": "/seller/certificationapi/post-v2-product-certificate-products-list"
+        },
+        {
           "text": "获取商品列表",
           "link": "/seller/certificationapi/post-v1-product-certificate-products-list"
         },
@@ -667,12 +671,24 @@
           "link": "/seller/fbosupplyrequest/post-v1-cargoes-get"
         },
         {
+          "text": "获取информацию о грузоместах",
+          "link": "/seller/fbosupplyrequest/post-v2-cargoes-get"
+        },
+        {
           "text": "删除грузоместо в заявке на поставку",
           "link": "/seller/fbosupplyrequest/post-v1-cargoes-delete"
         },
         {
+          "text": "删除грузоместа и транспортные грузоместа в заявке на поставку",
+          "link": "/seller/fbosupplyrequest/post-v2-cargoes-delete"
+        },
+        {
           "text": "查询статусе удаления грузоместа详情",
           "link": "/seller/fbosupplyrequest/post-v1-cargoes-delete-status"
+        },
+        {
+          "text": "获取информацию о статусе удаления грузомест и транспортных грузомест",
+          "link": "/seller/fbosupplyrequest/post-v2-cargoes-delete-status"
         },
         {
           "text": "Чек-лист по установке грузомест FBO",
@@ -685,10 +701,6 @@
         {
           "text": "获取идентификатор этикетки для грузомест",
           "link": "/seller/fbosupplyrequest/post-v1-cargoes-label-get"
-        },
-        {
-          "text": "获取PDF с этикетками грузовых мест",
-          "link": "/seller/fbosupplyrequest/get-v1-cargoes-label-file-file-guid"
         },
         {
           "text": "取消заявку на поставку",
@@ -721,6 +733,56 @@
         {
           "text": "获取仓库",
           "link": "/seller/fbosupplyrequest/post-v1-warehouse-fbo-seller-list"
+        }
+      ]
+    },
+    {
+      "text": "📌 FBOTransport",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "Включить или отключить транспортные грузоместа в поставке",
+          "link": "/seller/fbotransport/post-v1-cargoes-transport-activate"
+        },
+        {
+          "text": "获取статус включения или отключения транспортных грузомест",
+          "link": "/seller/fbotransport/post-v1-cargoes-transport-activate-status"
+        },
+        {
+          "text": "创建транспортное грузоместо",
+          "link": "/seller/fbotransport/post-v1-cargoes-transport-create"
+        },
+        {
+          "text": "获取статус создания транспортного грузоместа",
+          "link": "/seller/fbotransport/post-v1-cargoes-transport-create-status"
+        },
+        {
+          "text": "Связать или отвязать грузоместа и транспортные грузоместа",
+          "link": "/seller/fbotransport/post-v1-cargoes-transport-bind"
+        },
+        {
+          "text": "获取статус связывания или отвязывания грузомест и транспортных грузомест",
+          "link": "/seller/fbotransport/post-v1-cargoes-transport-bind-status"
+        },
+        {
+          "text": "获取информацию о грузоместах в поставках",
+          "link": "/seller/fbotransport/post-v1-cargoes-supplies-get"
+        },
+        {
+          "text": "Сгенерировать этикетки для транспортных грузомест по идентификатору поставки",
+          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-by-order-create"
+        },
+        {
+          "text": "获取статус генерации этикеток для транспортных грузомест по идентификатору поставки",
+          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-by-order-status"
+        },
+        {
+          "text": "Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа",
+          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-create"
+        },
+        {
+          "text": "获取статус генерации этикеток транспортных грузомест по идентификатору грузоместа",
+          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-status"
         }
       ]
     },
@@ -831,7 +893,7 @@
           "link": "/seller/deliveryfbs/post-v2-posting-fbs-digital-act-check-status"
         },
         {
-          "text": "获取PDF c документами",
+          "text": "获取PDF с документами",
           "link": "/seller/deliveryfbs/post-v2-posting-fbs-act-get-pdf"
         },
         {
@@ -1181,6 +1243,10 @@
           "link": "/seller/reportapi/post-v1-report-postings-create"
         },
         {
+          "text": "获取отчёт о балансе",
+          "link": "/seller/reportapi/post-v1-finance-balance"
+        },
+        {
           "text": "Финансовый отчёт",
           "link": "/seller/reportapi/post-v1-finance-cash-flow-statement-list"
         },
@@ -1203,6 +1269,10 @@
         {
           "text": "Сгенерировать отчёт по продажам товаров с маркировкой",
           "link": "/seller/reportapi/post-v1-report-marked-products-sales-create"
+        },
+        {
+          "text": "获取商品",
+          "link": "/seller/reportapi/post-v1-report-realization-posting-create"
         }
       ]
     },
@@ -1445,18 +1515,6 @@
           "link": "/seller/betamethod/post-v1-removal-from-stock-list"
         },
         {
-          "text": "Управлять скидкой от количества",
-          "link": "/seller/betamethod/post-v1-product-stairway-discount-by-quantity-set"
-        },
-        {
-          "text": "获取информацию о скидке от количества",
-          "link": "/seller/betamethod/post-v1-product-stairway-discount-by-quantity-get"
-        },
-        {
-          "text": "获取отчёт о балансе",
-          "link": "/seller/betamethod/post-v1-finance-balance"
-        },
-        {
           "text": "获取список заявок на скидку",
           "link": "/seller/betamethod/post-v2-actions-discounts-task-list"
         },
@@ -1489,10 +1547,6 @@
           "link": "/seller/betamethod/post-v1-posting-fbp-get"
         },
         {
-          "text": "获取商品",
-          "link": "/seller/betamethod/post-v1-report-realization-posting-create"
-        },
-        {
           "text": "获取属性规格",
           "link": "/seller/betamethod/post-v1-description-category-dependent-attributes"
         },
@@ -1519,6 +1573,44 @@
         {
           "text": "获取информацию о выполнении плана отгрузок",
           "link": "/seller/betamethod/post-v1-supply-order-shipment-plan-compliance-get"
+        },
+        {
+          "text": "获取информацию о возвратных коробках по штрихкоду с этикетки",
+          "link": "/seller/betamethod/post-v1-return-box-get-by-barcode"
+        },
+        {
+          "text": "获取商品",
+          "link": "/seller/betamethod/post-v1-product-mismatches-list"
+        },
+        {
+          "text": "获取商品",
+          "link": "/seller/betamethod/post-v1-report-finance-realization-list"
+        },
+        {
+          "text": "获取商品",
+          "link": "/seller/betamethod/post-v1-report-finance-realization-number-create"
+        },
+        {
+          "text": "获取商品",
+          "link": "/seller/betamethod/post-v1-report-finance-realization-number-posting-create"
+        }
+      ]
+    },
+    {
+      "text": "📌 ProductMarking",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "获取商品",
+          "link": "/seller/productmarking/post-v1-product-marking-info-list"
+        },
+        {
+          "text": "Добавить GTIN",
+          "link": "/seller/productmarking/post-v1-product-marking-gtin-add"
+        },
+        {
+          "text": "删除GTIN",
+          "link": "/seller/productmarking/post-v1-product-marking-gtin-delete"
         }
       ]
     },
@@ -1753,98 +1845,40 @@
       ]
     },
     {
-      "text": "📌 Notification",
+      "text": "📌 ReviewAPIBeta",
       "collapsed": true,
       "items": [
         {
-          "text": "Подключить URL-адрес для уведомлений",
-          "link": "/seller/notification/post-v1-notification-set"
+          "text": "Запустить запланированный сбор отзывов",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-planned-product-activate"
         },
         {
-          "text": "Изменить URL-адрес для уведомлений",
-          "link": "/seller/notification/post-v1-notification-update"
+          "text": "Добавить товары в сбор отзывов",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-add"
         },
         {
-          "text": "删除URL-адрес для уведомлений",
-          "link": "/seller/notification/post-v1-notification-delete"
+          "text": "删除товары из сбора отзывов",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-delete"
         },
         {
-          "text": "检查与验证URL-адрес для уведомлений",
-          "link": "/seller/notification/post-v1-notification-check"
+          "text": "获取商品",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-list"
         },
         {
-          "text": "Включить или выключить уведомления на URL-адрес",
-          "link": "/seller/notification/post-v1-notification-enable"
+          "text": "获取商品",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-list-detailed"
         },
         {
-          "text": "获取информацию по подключённым URL-адресам",
-          "link": "/seller/notification/post-v1-notification-list"
+          "text": "Повторить сбор отзывов",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-repeat"
         },
         {
-          "text": "获取типы пуш-уведомлений",
-          "link": "/seller/notification/post-v1-notification-push-type-list"
-        }
-      ]
-    },
-    {
-      "text": "📌 FBOTransport",
-      "collapsed": true,
-      "items": [
-        {
-          "text": "获取информацию о грузоместах",
-          "link": "/seller/fbotransport/post-v2-cargoes-get"
+          "text": "Остановить или продолжить сбор отзывов",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-toggle"
         },
         {
-          "text": "删除грузоместа и транспортные грузоместа в заявке на поставку",
-          "link": "/seller/fbotransport/post-v2-cargoes-delete"
-        },
-        {
-          "text": "获取информацию о статусе удаления грузомест и транспортных грузомест",
-          "link": "/seller/fbotransport/post-v2-cargoes-delete-status"
-        },
-        {
-          "text": "Включить или отключить транспортные грузоместа в поставке",
-          "link": "/seller/fbotransport/post-v1-cargoes-transport-activate"
-        },
-        {
-          "text": "获取статус включения или отключения транспортных грузомест",
-          "link": "/seller/fbotransport/post-v1-cargoes-transport-activate-status"
-        },
-        {
-          "text": "创建транспортное грузоместо",
-          "link": "/seller/fbotransport/post-v1-cargoes-transport-create"
-        },
-        {
-          "text": "获取статус создания транспортного грузоместа",
-          "link": "/seller/fbotransport/post-v1-cargoes-transport-create-status"
-        },
-        {
-          "text": "Связать или отвязать грузоместа и транспортные грузоместа",
-          "link": "/seller/fbotransport/post-v1-cargoes-transport-bind"
-        },
-        {
-          "text": "获取статус связывания или отвязывания грузомест и транспортных грузомест",
-          "link": "/seller/fbotransport/post-v1-cargoes-transport-bind-status"
-        },
-        {
-          "text": "获取информацию о грузоместах в поставках",
-          "link": "/seller/fbotransport/post-v1-cargoes-supplies-get"
-        },
-        {
-          "text": "Сгенерировать этикетки для транспортных грузомест по идентификатору поставки",
-          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-by-order-create"
-        },
-        {
-          "text": "获取статус генерации этикеток для транспортных грузомеcт по идентификатору поставки",
-          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-by-order-status"
-        },
-        {
-          "text": "Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа",
-          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-create"
-        },
-        {
-          "text": "获取статус генерации этикеток транспортных грузомест по идентификатору грузоместа",
-          "link": "/seller/fbotransport/post-v1-cargoes-label-transport-status"
+          "text": "Изменить цель по отзывам",
+          "link": "/seller/reviewapibeta/post-v1-review-first-reviews-collection-product-update-target"
         }
       ]
     },
@@ -1987,7 +2021,7 @@
           "link": "/seller/deliveryfbp/post-v1-fbp-archive-list"
         },
         {
-          "text": "Cоздать задание на генерацию этикеток",
+          "text": "创建задание на генерацию этикеток",
           "link": "/seller/deliveryfbp/post-v1-fbp-label-create"
         },
         {
@@ -2211,7 +2245,7 @@
       "collapsed": true,
       "items": [
         {
-          "text": "检查与验证доступность доставки для покупателя",
+          "text": "检查与验证необходимость указания электронной почты покупателя",
           "link": "/seller/deliveryapi/post-v1-delivery-check"
         },
         {
@@ -2251,6 +2285,10 @@
         {
           "text": "创建заказ",
           "link": "/seller/orderapi/post-v2-order-create"
+        },
+        {
+          "text": "获取订单",
+          "link": "/seller/orderapi/post-v1-order-code-get"
         }
       ]
     },
@@ -2269,6 +2307,40 @@
         {
           "text": "获取发货包裹",
           "link": "/seller/fbopostingapi/post-v1-posting-marks"
+        }
+      ]
+    },
+    {
+      "text": "📌 Notification",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "Подключить URL-адрес для уведомлений",
+          "link": "/seller/notification/post-v1-notification-set"
+        },
+        {
+          "text": "Изменить URL-адрес для уведомлений",
+          "link": "/seller/notification/post-v1-notification-update"
+        },
+        {
+          "text": "删除URL-адрес для уведомлений",
+          "link": "/seller/notification/post-v1-notification-delete"
+        },
+        {
+          "text": "检查与验证URL-адрес для уведомлений",
+          "link": "/seller/notification/post-v1-notification-check"
+        },
+        {
+          "text": "Включить или выключить уведомления на URL-адрес",
+          "link": "/seller/notification/post-v1-notification-enable"
+        },
+        {
+          "text": "获取информацию по подключённым URL-адресам",
+          "link": "/seller/notification/post-v1-notification-list"
+        },
+        {
+          "text": "获取типы пуш-уведомлений",
+          "link": "/seller/notification/post-v1-notification-push-type-list"
         }
       ]
     }

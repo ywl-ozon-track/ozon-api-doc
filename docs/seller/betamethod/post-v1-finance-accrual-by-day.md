@@ -14,7 +14,11 @@ description: "Получить начисления за день"
 - **接口地址**：`https://api-seller.ozon.ru/v1/finance/accrual/by-day`
 
 ::: details 查看官方详细说明 (Официальное описание)
+> Чтобы получить полный список начислений, используйте вместе с методом [/v1/finance/accrual/postings](#operation/GetFinanceAccrualPostings).
+> 
 > Если укажете `last_id` в запросе, передайте значение `date` из предыдущего запроса, иначе вернётся ошибка `400 Bad Request`.
+> 
+> Если вы запрашиваете информацию о начислениях за недавнюю дату, состав ответа может меняться из-за появления новых начислений.
 > 
 > Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2008-Novye-beta-metody-dlia-polucheniia-nachislenii/) в сообществе разработчиков Ozon for dev.
 > 

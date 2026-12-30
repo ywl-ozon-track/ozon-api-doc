@@ -29,13 +29,11 @@ description: "Обновить данные экземпляров"
 
 Content-Type: `application/json`
 
-::: details 查看数据结构定义 (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1FbsPostingProductExemplarUpdateRequest"
+  "posting_number": "789456123-0002-3"
 }
 ```
-:::
 
 ## 返回响应
 

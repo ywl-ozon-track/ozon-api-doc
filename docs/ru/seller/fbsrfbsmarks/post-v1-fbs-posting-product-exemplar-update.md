@@ -28,13 +28,11 @@ description: "Обновить данные экземпляров"
 
 Content-Type: `application/json`
 
-::: details Посмотреть схему данных (Schema)
 ```json
 {
-  "$ref": "#/components/schemas/v1FbsPostingProductExemplarUpdateRequest"
+  "posting_number": "789456123-0002-3"
 }
 ```
-:::
 
 ## Ответы сервера
 

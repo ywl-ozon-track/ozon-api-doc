@@ -12,10 +12,6 @@ description: "Получить информацию по подключённы�
 - **Категория**：📌 Notification
 - **HTTP-метод**：`POST`
 - **URL запроса**：`https://api-seller.ozon.ru/v1/notification/list`
-- **Описание**：
-
-> Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/1978-Novye-beta-metody-dlia-upravleniia-podkliucheniiami-PUSH-uvedomlenii/) в сообществе разработчиков Ozon for dev.
-> 
 
 ## Параметры запроса
 
